@@ -44,14 +44,10 @@ A folder named "temp" will not be moved to "Folders" given that I usually use th
 ## Examples [screenshots]
 <details>
 <summary><h3>Klone Examples</h3></summary>
-
-Function Example:
-
-<img src="https://github.com/Patch-Stitches/deadfish/blob/main/preview/klonecmd.png" alt="Klone: Function Example" width="600">
-
+  
 Progress bar:
 
-<img src="https://github.com/Patch-Stitches/deadfish/blob/main/preview/kloneaquiring.png" alt="Klone: Progress bar" width="600">
+<img src="https://github.com/Patch-Stitches/deadfish/blob/main/preview/klonecmd.png" alt="Klone: Progress bar" width="600">
 
 Success Report:
 
