@@ -1,15 +1,52 @@
 ## Function to clone a github repo to ~/Downloads/temp and cd into it after cloning
 ##[Klone] 
 function klone --description "Safely clone and store your specimen"
-##==[Test if the url provided is a valid repo]
-	if test (count $argv) -eq 0
+##==[Parse arguments and verify repo/branch exists on remote]
+    set -l args
+    set -l val_branch "default"
+    set -l skip_next 0
+
+    for arg in $argv
+        if test $skip_next -eq 1
+            set val_branch "$arg"
+            set skip_next 0
+            continue
+        end
+
+        switch $arg
+            case -b --branch
+                set skip_next 1
+            case '-b=*' '--branch=*'
+                set val_branch (string replace -r '^(-b|--branch)=' '' -- "$arg")
+            case '-*'
+                # Ignore other flags
+            case '*'
+                set -a args $arg
+        end
+    end
+
+    set -l repo_valid 1
+    if test (count $args) -ge 1 -a $skip_next -eq 0
+        if test "$val_branch" != "default"
+            # Check if both the repo AND the specific branch exist on GitHub
+            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --heads "$args[1]" "$val_branch" >/dev/null 2>&1
+            set repo_valid $status
+        else
+            # Check if the repo itself exists on GitHub
+            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" >/dev/null 2>&1
+            set repo_valid $status
+        end
+    end
+
+    if test $repo_valid -ne 0
         set_color 8754ab
         cat ~/.config/fish/ascii/realeye.txt  
-    printf "┌───────────────────────────┐\n"
-    printf "│ [Error]:                  │\n"
-    printf "│ No Specimen found...      │\n"
-    printf "│ Origin not recognized...  │\n"
-    printf "└───────────────────────────┘\n"
+        printf "┌───────────────────────────┐\n"
+        printf "│ [Error]:                  │\n"
+        printf "│ No Specimen found...      │\n"
+        printf "│ Origin not recognized...  │\n"
+        printf "└───────────────────────────┘\n"
+        set_color normal
         return 1
     end
 
@@ -99,45 +136,23 @@ tput cuu 2
 
 ##==[Git Exit]
     if test "$git_exit" -eq 0
-
         set clone_ok 0
-        set -l args
-        set -l skip_next 0
-
-        for arg in $argv
-            if test $skip_next -eq 1
-                set val_branch "$arg"
-                set skip_next 0
-                continue
-            end
-
-            switch $arg
-                case -b --branch
-                    set skip_next 1
-                case '-b=*' '--branch=*'
-                    set val_branch (string replace -r '^(-b|--branch)=' '' -- "$arg")
-                case '-*'
-                    # Ignore other flags like --depth, etc.
-                case '*'
-                    set -a args $arg
-            end
-    end
 
 ##==[Capture the URL ($args[1]) and target folder name]
         set -l repo_url $args[1]
         set -l repo_dir ""
         if test (count $args) -ge 2
             set repo_dir $args[2]
-            else if test (count $args) -eq 1
-                set repo_dir (string replace -r '\.git$' '' (basename $args[1]))
-            end
-
-            if test -n "$repo_dir" -a -d "$repo_dir"
-                set val_repo "$repo_dir"
-                set val_url "$repo_url"
-                set val_stat "Success"
-            end
+        else if test (count $args) -eq 1
+            set repo_dir (string replace -r '\.git$' '' (basename $args[1]))
         end
+
+        if test -n "$repo_dir" -a -d "$repo_dir"
+            set val_repo "$repo_dir"
+            set val_url "$repo_url"
+            set val_stat "Success"
+        end
+    end
 
 ##==[Klone Report box]
 ##====[Plain text lines to measure exact length]
@@ -179,6 +194,7 @@ tput cuu 2
         set foreground "503c61"
         set specimen  "8754ab"
         set origin    "724a8f"
+        set branch_col    "624478"
         set rstatus    "624478"
         set_color 8754ab
         cat ~/.config/fish/ascii/realeye.txt
