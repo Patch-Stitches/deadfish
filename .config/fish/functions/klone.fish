@@ -36,16 +36,19 @@ function klone --description "Safely clone and store your specimen"
             set -l foreground   "FF504F"
             set -l specimen  "de733e"
             set -l origin    "c97c44"
+			set -l branch_col "c9883b"
             set -l rstatus    "c99438"
     
 ##==========[Icons]
             set -l icon_repo ""
             set -l icon_link ""
+			set -l icon_branch ""  
             set -l icon_stat ""
 
 ##==========[Box Values]
             set -l val_repo "NULL"
             set -l val_url "NULL"
+			set -l val_branch "Null"
             set -l val_stat "Failed"
             set -l clone_ok 1
 
@@ -99,9 +102,24 @@ tput cuu 2
 
         set clone_ok 0
         set -l args
+        set -l skip_next 0
+
         for arg in $argv
-            if not string match -q -- '-*' $arg
-                set -a args $arg
+            if test $skip_next -eq 1
+                set val_branch "$arg"
+                set skip_next 0
+                continue
+            end
+
+            switch $arg
+                case -b --branch
+                    set skip_next 1
+                case '-b=*' '--branch=*'
+                    set val_branch (string replace -r '^(-b|--branch)=' '' -- "$arg")
+                case '-*'
+                    # Ignore other flags like --depth, etc.
+                case '*'
+                    set -a args $arg
             end
     end
 
@@ -125,24 +143,27 @@ tput cuu 2
 ##====[Plain text lines to measure exact length]
         set -l line1 "$icon_repo Specimen: $val_repo"
         set -l line2 "$icon_link Origin:   $val_url"
-        set -l line3 "$icon_stat Status:   $val_stat"
+        set -l line3 "$icon_branch Branch:   $val_branch"
+        set -l line4 "$icon_stat Status:   $val_stat"
 
 ##====[Find the longest line to set dynamic box width]
         set -l len1 (string length -- "$line1")
         set -l len2 (string length -- "$line2")
         set -l len3 (string length -- "$line3")
+        set -l len4 (string length -- "$line4")
 
         set -l max_len $len1
-        for l in $len2 $len3
-        if test $l -gt $max_len
-            set max_len $l
-        end
+        for l in $len2 $len3 $len4
+            if test $l -gt $max_len
+                set max_len $l
+            end
         end
 
 ##==[Calculate padding for right-side alignment]
     set -l pad1 (string repeat -n (math "$max_len - $len1") " ")
     set -l pad2 (string repeat -n (math "$max_len - $len2") " ")
     set -l pad3 (string repeat -n (math "$max_len - $len3") " ")
+    set -l pad4 (string repeat -n (math "$max_len - $len4") " ")
     set -l border (string repeat -n (math "$max_len + 2") "─")
 
 ##==[Check if NULL]
