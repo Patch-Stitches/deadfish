@@ -1,29 +1,8 @@
 ## Function to clone a github repo to ~/Downloads/temp and cd into it after cloning
 ##[Klone] 
 function klone --description "Safely clone and store your specimen"
-##==[Parse arguments and verify repo/branch exists on remote]
-    set -l args
-    set -l val_branch "default"
-    set -l skip_next 0
-
-    for arg in $argv
-        if test $skip_next -eq 1
-            set val_branch "$arg"
-            set skip_next 0
-            continue
-        end
-
-        switch $arg
-            case -b --branch
-                set skip_next 1
-            case '-b=*' '--branch=*'
-                set val_branch (string replace -r '^(-b|--branch)=' '' -- "$arg")
-            case '-*'
-                # Ignore other flags
-            case '*'
-                set -a args $arg
-        end
-    end
+    set -l orig_dir (pwd 2>/dev/null)
+    cd /tmp
 
     set -l repo_valid 1
     if test (count $args) -ge 1 -a $skip_next -eq 0
@@ -37,6 +16,11 @@ function klone --description "Safely clone and store your specimen"
     end
 
     if test $repo_valid -ne 0
+        if test -n "$orig_dir" -a -d "$orig_dir"
+            cd "$orig_dir"
+        else
+            cd "$HOME"
+        end
         set_color 8754ab
         cat ~/.config/fish/ascii/realeye.txt  
         printf "┌───────────────────────────┐\n"
