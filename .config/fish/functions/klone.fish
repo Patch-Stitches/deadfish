@@ -1,6 +1,9 @@
 ## Function to clone a github repo to ~/Downloads/temp and cd into it after cloning
 ##[Klone] 
 function klone --description "Safely clone and store your specimen"
+##==[Get the orginal directory and cd home to prevent errors]
+    set -l orig_dir (pwd)
+	cd
 ##==[Parse arguments and verify repo/branch exists on remote]
     set -l args
     set -l val_branch "default"
@@ -48,8 +51,8 @@ function klone --description "Safely clone and store your specimen"
         return 1
     end
 
-##===[Set Original directory, Create Temp folder and cd into it]
-    set -l orig_dir (pwd)
+##===[Go back to Original directory, Create Temp folder and cd into it]
+    cd $orig_dir
     set_color c97c44
     echo
     printf "┌────────────────────┐\n"
