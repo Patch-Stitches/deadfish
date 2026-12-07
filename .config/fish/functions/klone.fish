@@ -177,30 +177,39 @@ printf '\r\033[J'
 ##==============[Confirmation Prompt]==##
                 tput cnorm # Restore hidden cursor
                 if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
-                    set -l prompt_msg "Enter cryopod [$val_repo]? [Enter = Yes / q = Cancel]"
+                    set -l prompt_msg "Enter cryopod [$val_repo]? "
                     set -l prompt_width (math (string length -- "$prompt_msg") + 3)
                     set -l prompt_border (string repeat -n $prompt_width "─")
 
-                    # Print top border
+                    # Draw the full 3-line box up front
                     echo (set_color $foreground)"╭$prompt_border╮"(set_color normal)
+                    echo "" # Placeholder for the prompt row
+                    echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+
+				    printf "┌─────────────────────┐ ┌────────────────┐ \n"
+				    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │ \n"
+				    printf "└─────────────────────┘ └────────────────┘ \n"
+
+                    # Move cursor up 2 lines onto the empty placeholder row
+                    tput cuu 2
 
                     while true
-                        # Use read -P directly for the middle row so Fish renders it reliably
-                        set -l prompt_str (set_color $foreground)"│ "(set_color $specimen)"$prompt_msg "(set_color normal)
+                        # Draw the middle row AND the closing right border "│" before the cursor
+                        set -l prompt_str (set_color $foreground)"│ "(set_color $specimen)"$prompt_msg "(set_color $foreground)"│ "(set_color normal)
                         read -l -n 1 -P "$prompt_str" confirm
 
                         # Pressing Enter confirms
                         if test -z "$confirm"
-                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+                            tput cud 1 # Step down past the bottom border
                             cd "$val_repo"
                             break
                         # Pressing q or Q cancels
                         else if string match -qi "q" "$confirm"
-                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+                            tput cud 1 # Step down past the bottom border
                             cd "$orig_dir"
                             break
                         else
-                            # Clear invalid keypress line and re-prompt cleanly
+                            # Clear invalid keypress line and move back up onto the middle row
                             tput cuu 1
                             printf "\r\033[K"
                         end
