@@ -177,35 +177,44 @@ printf '\r\033[J'
 ##==============[Confirmation Prompt]==##
                 tput cnorm # Restore hidden cursor
                 if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
-                    set -l prompt_msg "Enter cryopod [$val_repo]? "
-                    set -l prompt_width (math (string length -- "$prompt_msg") + 3)
+                    # Removed trailing space here so width matches exact character count
+                    set -l prompt_msg "Enter cryopod [$val_repo]?"
+                    # +2 accounts for 1 leading space and 1 trailing space inside "│ ... │"
+                    set -l prompt_width (math (string length -- "$prompt_msg") + 2)
                     set -l prompt_border (string repeat -n $prompt_width "─")
 
-                    # Draw the full 3-line box up front
+                    # Draw the top 3-line box (lines 1-3)
                     echo (set_color $foreground)"╭$prompt_border╮"(set_color normal)
-                    echo "" # Placeholder for the prompt row
+                    echo "" # Placeholder for the prompt row (5 lines above final cursor)
                     echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
 
-				    printf "┌─────────────────────┐ ┌────────────────┐ \n"
-				    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │ \n"
-				    printf "└─────────────────────┘ └────────────────┘ \n"
+                    # Draw the bottom keybind boxes (lines 4-6)
+                    set_color $foreground
+                    printf "┌─────────────────────┐ ┌────────────────┐\n"
+                    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                    printf "└─────────────────────┘ └────────────────┘\n"
+                    set_color normal
 
-                    # Move cursor up 2 lines onto the empty placeholder row
-                    tput cuu 2
+                    # Move cursor up 5 lines onto the empty placeholder row in the top box
+                    tput cuu 5
 
                     while true
-                        # Draw the middle row AND the closing right border "│" before the cursor
-                        set -l prompt_str (set_color $foreground)"│ "(set_color $specimen)"$prompt_msg "(set_color $foreground)"│ "(set_color normal)
+                        # Build prompt string with matching foreground and specimen colors
+                        set -l c_fg (set_color $foreground)
+                        set -l c_sp (set_color $specimen)
+                        set -l c_no (set_color normal)
+                        set -l prompt_str "$c_fg│ $c_sp$prompt_msg $c_fg│ $c_no"
+
                         read -l -n 1 -P "$prompt_str" confirm
 
                         # Pressing Enter confirms
                         if test -z "$confirm"
-                            tput cud 1 # Step down past the bottom border
+                            tput cud 4 # Step down past bottom border + 3 keybind box lines
                             cd "$val_repo"
                             break
                         # Pressing q or Q cancels
                         else if string match -qi "q" "$confirm"
-                            tput cud 1 # Step down past the bottom border
+                            tput cud 4 # Step down past bottom border + 3 keybind box lines
                             cd "$orig_dir"
                             break
                         else
