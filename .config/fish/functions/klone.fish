@@ -190,11 +190,14 @@ tput cuu 2
     end
 
 ##==[Print report box]
-    echo (set_color $foreground)"╭$border╮"(set_color $foreground)
-    echo (set_color $foreground)"│ "(set_color --bold $specimen)"$icon_repo Specimen: "(set_color --bold $foreground)"$val_repo$pad1"(set_color $foreground)" │"(set_color $foreground)
-    echo (set_color $foreground)"│ "(set_color --bold $origin)"$icon_link Origin:   "(set_color $foreground)"$val_url$pad2"(set_color $foreground)" │"(set_color $foreground)
-    echo (set_color $foreground)"│ "(set_color --bold $rstatus)"$icon_stat Status:   "(set_color $foreground)"$val_stat$pad3"(set_color $foreground)" │"(set_color $foreground)
-    echo (set_color $foreground)"╰$border╯"(set_color $foreground)
+    set_color $foreground
+    printf "╭%s╮\n" "$border"
+    printf "│ %s%s Specimen: %s%s%s%s │\n" (set_color --bold $specimen) "$icon_repo" (set_color --bold $foreground) "$val_repo" "$pad1" (set_color $foreground)
+    printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad2" (set_color $foreground)
+    printf "│ %s%s Branch:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad3" (set_color $foreground)
+    printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad4" (set_color $foreground)
+    printf "╰%s╯\n" "$border"
+    set_color normal
 
 ##==[Confirmation Prompt]==##
 
@@ -216,30 +219,27 @@ tput cuu 2
 ##==========[Park cursor in the small box]
             tput cuu 5
             tput cuf (math $prompt_width + 5)
+            tput civis
 
-##==========[Read single keypress without Fish's `read` clearing lines below]
-            set -l old_tty (stty -g)
-            stty raw -echo
-                while true
-                    set -l char (dd bs=1 count=1 2>/dev/null)
-                        # Check for Enter (ASCII 13 \r or 10 \n)
-                    if test "$char" = \r -o "$char" = \n -o -z "$char"
-                        stty "$old_tty"
-                        printf "%s✔%s" (set_color $specimen) (set_color normal)
-                        tput cud 5
-                        printf "\r"
-                        cd "$val_repo"
-                        break
-                        # Check for q or Q
-                    	else if string match -qi "q" "$char"
-                        	stty "$old_tty"
-                        	printf "%s🗙%s" (set_color $specimen) (set_color normal)
-                        	tput cud 5
-                        	printf "\r"
-                        	cd "$orig_dir"
-                        	break
-                    	end
-                    end
+##==========[Read single keypress safely without breaking terminal formatting]
+            while true
+                read -n 1 -s char
+                # Check for Enter (empty string when Enter is pressed in Fish read)
+                if test -z "$char" -o "$char" = \r -o "$char" = \n
+                    printf "%s✔%s" (set_color $specimen) (set_color normal)
+                    tput cud 5
+                    printf "\r"
+                    cd "$val_repo"
+                    break
+                # Check for q or Q
+                else if string match -qi "q" "$char"
+                    printf "%s🗙%s" (set_color $specimen) (set_color normal)
+                    tput cud 5
+                    printf "\r"
+                    cd "$orig_dir"
+                    break
+                end
+            end
         else
                     cd "$orig_dir"
         end
