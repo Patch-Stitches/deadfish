@@ -181,41 +181,41 @@ printf '\r\033[J'
                     set -l prompt_width (math (string length -- "$prompt_msg") + 2)
                     set -l prompt_border (string repeat -n $prompt_width "─")
 
-                    # Draw only the top border before read
-                    echo (set_color $foreground)"╭$prompt_border╮"(set_color normal)
+                    # 1. Draw the FULL UI upfront (all 6 lines, including the 3-wide dot box)
+                    set_color $foreground
+                    echo "╭$prompt_border╮ ╭───╮"
+                    printf "│ %s%s%s │ │   │\n" (set_color $specimen) "$prompt_msg" (set_color $foreground)
+                    echo "╰$prompt_border╯ ╰───╯"
+                    printf "┌─────────────────────┐ ┌────────────────┐\n"
+                    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                    printf "└─────────────────────┘ └────────────────┘\n"
+                    set_color normal
 
+                    # 2. Park cursor directly in the center cell of the small box ("│ _ │")
+                    tput cuu 5
+                    tput cuf (math $prompt_width + 5)
+
+                    # 3. Read single keypress without Fish's `read` clearing lines below
+                    set -l old_tty (stty -g)
+                    stty raw -echo
                     while true
-                        set -l c_fg (set_color $foreground)
-                        set -l c_sp (set_color $specimen)
-                        set -l c_no (set_color normal)
-                        set -l prompt_str "$c_fg│ $c_sp$prompt_msg $c_fg│ $c_no"
-
-                        read -l -n 1 -P "$prompt_str" confirm
-
-                        # Pressing Enter confirms
-                        if test -z "$confirm"
-                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
-                            set_color $foreground
-                            printf "┌─────────────────────┐ ┌────────────────┐\n"
-                            printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
-                            printf "└─────────────────────┘ └────────────────┘\n"
-                            set_color normal
+                        set -l char (dd bs=1 count=1 2>/dev/null)
+                        # Check for Enter (ASCII 13 \r or 10 \n)
+                        if test "$char" = \r -o "$char" = \n -o -z "$char"
+                            stty "$old_tty"
+                            printf "%s•%s" (set_color $specimen) (set_color normal)
+                            tput cud 5
+                            printf "\r"
                             cd "$val_repo"
                             break
-                        # Pressing q or Q cancels
-                        else if string match -qi "q" "$confirm"
-                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
-                            set_color $foreground
-                            printf "┌─────────────────────┐ ┌────────────────┐\n"
-                            printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
-                            printf "└─────────────────────┘ └────────────────┘\n"
-                            set_color normal
+                        # Check for q or Q
+                        else if string match -qi "q" "$char"
+                            stty "$old_tty"
+                            printf "%s•%s" (set_color $specimen) (set_color normal)
+                            tput cud 5
+                            printf "\r"
                             cd "$orig_dir"
                             break
-                        else
-                            # Clear invalid keypress line and re-prompt cleanly
-                            tput cuu 1
-                            printf "\r\033[K"
                         end
                     end
                 else
