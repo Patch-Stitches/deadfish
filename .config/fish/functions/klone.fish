@@ -149,6 +149,12 @@ tput cuu 2
             set val_repo "$repo_dir"
             set val_url "$repo_url"
             set val_stat "Success"
+
+            # Read the actual checked-out branch name from the cloned repo
+            set -l detected_branch (git -C "$repo_dir" branch --show-current 2>/dev/null)
+            if test -n "$detected_branch"
+                set val_branch "$detected_branch"
+            end
         end
     end
 
