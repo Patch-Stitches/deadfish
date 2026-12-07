@@ -176,7 +176,7 @@ tput cuu 2
     echo (set_color $foreground)"╰$border╯"(set_color $foreground)
 
 ##==[Confirmation Prompt]==##
-    tput cnorm # Restore hidden cursor
+
         if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
             set -l prompt_msg "Enter cryopod [$val_repo]?"
             set -l prompt_width (math (string length -- "$prompt_msg") + 2)
@@ -222,6 +222,6 @@ tput cuu 2
         else
                     cd "$orig_dir"
         end
-
+    tput cnorm
 	return $clone_ok
 end
