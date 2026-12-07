@@ -70,21 +70,25 @@ function klone --description "Safely clone and store your specimen"
 ##==========[Colors]
             set -l foreground   "FF504F"
             set -l specimen  "de733e"
+            set -l owner_col "d47841" 
             set -l origin    "c97c44"
-			set -l branch_col "c9883b"
+            set -l branch_col "c9883b"
             set -l rstatus    "c99438"
     
 ##==========[Icons]
             set -l icon_repo ""
+            set -l icon_owner "" 
             set -l icon_link ""
-			set -l icon_branch ""  
+            set -l icon_branch ""  
             set -l icon_stat ""
 
 ##==========[Box Values]
             set -l val_repo "NULL"
+            set -l val_owner "NULL" 
             set -l val_url "NULL"
             set -l val_stat "Failed"
             set -l clone_ok 1
+
 
 ##==[Git clone]
 	set -l status_file "/tmp/klone_status.$fish_pid"
@@ -150,7 +154,14 @@ tput cuu 2
             set val_url "$repo_url"
             set val_stat "Success"
 
-            # Read the actual checked-out branch name from the cloned repo
+##==========[Extract owner name]
+			set -l clean_url (string replace -r '/+$' '' -- "$repo_url")
+        	set -l owner_match (string match -r '[:/]([^/:]+)/[^/]+$' -- "$clean_url")
+        	if test (count $owner_match) -ge 2
+            	set val_owner "$owner_match[2]"
+        	end
+
+##==========[Read the actual checked-out branch name from the cloned repo]
             set -l detected_branch (git -C "$repo_dir" branch --show-current 2>/dev/null)
             if test -n "$detected_branch"
                 set val_branch "$detected_branch"
