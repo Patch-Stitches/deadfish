@@ -21,19 +21,16 @@ function klone --description "Safely clone and store your specimen"
             case '-*'
                 # Ignore other flags
             case '*'
-                set -l clean_arg (string replace -r '^https?://www\.github\.com/' 'https://github.com' -- "$arg")
-                set -a args $clean_arg
+                set -a args $arg
         end
     end
 
     set -l repo_valid 1
     if test (count $args) -ge 1 -a $skip_next -eq 0
         if test "$val_branch" != "default"
-            # Verify both the repo AND the branch/tag exist on GitHub
             env GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" "$val_branch" >/dev/null 2>&1
             set repo_valid $status
         else
-            # Verify the repo itself exists on GitHub
             env GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" >/dev/null 2>&1
             set repo_valid $status
         end
