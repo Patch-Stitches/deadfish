@@ -172,18 +172,20 @@ tput cuu 2
 ##==[Klone Report box]
 ##====[Plain text lines to measure exact length]
         set -l line1 "$icon_repo Specimen: $val_repo"
-        set -l line2 "$icon_link Origin:   $val_url"
-        set -l line3 "$icon_branch Branch:   $val_branch"
-        set -l line4 "$icon_stat Status:   $val_stat"
+        set -l line2 "$icon_owner Owner:    $val_owner"
+        set -l line3 "$icon_link Origin:   $val_url"
+        set -l line4 "$icon_branch Branch:   $val_branch"
+        set -l line5 "$icon_stat Status:   $val_stat"
 
 ##====[Find the longest line to set dynamic box width]
         set -l len1 (string length -- "$line1")
         set -l len2 (string length -- "$line2")
         set -l len3 (string length -- "$line3")
         set -l len4 (string length -- "$line4")
+        set -l len5 (string length -- "$line5")
 
         set -l max_len $len1
-        for l in $len2 $len3 $len4
+        for l in $len2 $len3 $len4 $len5
             if test $l -gt $max_len
                 set max_len $l
             end
@@ -194,6 +196,7 @@ tput cuu 2
     set -l pad2 (string repeat -n (math "$max_len - $len2") " ")
     set -l pad3 (string repeat -n (math "$max_len - $len3") " ")
     set -l pad4 (string repeat -n (math "$max_len - $len4") " ")
+    set -l pad5 (string repeat -n (math "$max_len - $len5") " ")
     set -l border (string repeat -n (math "$max_len + 2") "─")
 
 ##==[Check if NULL]
@@ -208,6 +211,7 @@ tput cuu 2
     else
         set foreground "503c61"
         set specimen  "8754ab"
+        set owner_col "7c4f9d"
         set origin    "724a8f"
         set branch_col    "624478"
         set rstatus    "624478"
@@ -224,9 +228,10 @@ tput cuu 2
     set_color $foreground
     printf "╭%s╮\n" "$border"
     printf "│ %s%s Specimen: %s%s%s%s │\n" (set_color --bold $specimen) "$icon_repo" (set_color --bold $foreground) "$val_repo" "$pad1" (set_color $foreground)
-    printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad2" (set_color $foreground)
-    printf "│ %s%s Branch:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad3" (set_color $foreground)
-    printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad4" (set_color $foreground)
+    printf "│ %s%s Owner:    %s%s%s%s │\n" (set_color --bold $owner_col) "$icon_owner" (set_color $foreground) "$val_owner" "$pad2" (set_color $foreground)
+    printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad3" (set_color $foreground)
+    printf "│ %s%s Branch:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
+    printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad5" (set_color $foreground)
     printf "╰%s╯\n" "$border"
     set_color normal
 
