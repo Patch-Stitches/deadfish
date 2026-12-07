@@ -177,29 +177,14 @@ printf '\r\033[J'
 ##==============[Confirmation Prompt]==##
                 tput cnorm # Restore hidden cursor
                 if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
-                    # Removed trailing space here so width matches exact character count
                     set -l prompt_msg "Enter cryopod [$val_repo]?"
-                    # +2 accounts for 1 leading space and 1 trailing space inside "│ ... │"
                     set -l prompt_width (math (string length -- "$prompt_msg") + 2)
                     set -l prompt_border (string repeat -n $prompt_width "─")
 
-                    # Draw the top 3-line box (lines 1-3)
+                    # Draw only the top border before read
                     echo (set_color $foreground)"╭$prompt_border╮"(set_color normal)
-                    echo "" # Placeholder for the prompt row (5 lines above final cursor)
-                    echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
-
-                    # Draw the bottom keybind boxes (lines 4-6)
-                    set_color $foreground
-                    printf "┌─────────────────────┐ ┌────────────────┐\n"
-                    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
-                    printf "└─────────────────────┘ └────────────────┘\n"
-                    set_color normal
-
-                    # Move cursor up 5 lines onto the empty placeholder row in the top box
-                    tput cuu 5
 
                     while true
-                        # Build prompt string with matching foreground and specimen colors
                         set -l c_fg (set_color $foreground)
                         set -l c_sp (set_color $specimen)
                         set -l c_no (set_color normal)
@@ -209,16 +194,26 @@ printf '\r\033[J'
 
                         # Pressing Enter confirms
                         if test -z "$confirm"
-                            tput cud 4 # Step down past bottom border + 3 keybind box lines
+                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+                            set_color $foreground
+                            printf "┌─────────────────────┐ ┌────────────────┐\n"
+                            printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                            printf "└─────────────────────┘ └────────────────┘\n"
+                            set_color normal
                             cd "$val_repo"
                             break
                         # Pressing q or Q cancels
                         else if string match -qi "q" "$confirm"
-                            tput cud 4 # Step down past bottom border + 3 keybind box lines
+                            echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+                            set_color $foreground
+                            printf "┌─────────────────────┐ ┌────────────────┐\n"
+                            printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                            printf "└─────────────────────┘ └────────────────┘\n"
+                            set_color normal
                             cd "$orig_dir"
                             break
                         else
-                            # Clear invalid keypress line and move back up onto the middle row
+                            # Clear invalid keypress line and re-prompt cleanly
                             tput cuu 1
                             printf "\r\033[K"
                         end
