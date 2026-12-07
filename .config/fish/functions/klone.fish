@@ -13,6 +13,7 @@ function klone --description "Safely clone and store your specimen"
     end
 
     ##==[Creating Temp folder and cd into it]==##
+        set -l orig_dir (pwd) # <--- ADD THIS LINE to remember where you started
         set_color c97c44
         echo
     printf "┌────────────────────┐\n"
@@ -113,7 +114,6 @@ printf '\r\033[J'
             end
 
             if test -n "$repo_dir" -a -d "$repo_dir"
-                cd "$repo_dir"
                 set val_repo "$repo_dir"
                 set val_url "$repo_url"
                 set val_stat "Success"
@@ -163,15 +163,60 @@ printf '\r\033[J'
     		printf "┌────────────────────────────────┐\n"
     		printf "│ [Warning]:                     │\n"
     		printf "│ Cryopod Malfunction...         │\n"
-   		printf "│ Specimen aquisition failed...  │\n"
-   		printf "└────────────────────────────────┘\n"
+	   		printf "│ Specimen aquisition failed...  │\n"
+ 	  		printf "└────────────────────────────────┘\n"
             end
 
-        ##==[Print box]==##    
+##==============[Print box]==##    
                 echo (set_color $foreground)"╭$border╮"(set_color $foreground)
                 echo (set_color $foreground)"│ "(set_color --bold $specimen)"$icon_repo Specimen: "(set_color --bold $foreground)"$val_repo$pad1"(set_color $foreground)" │"(set_color $foreground)
                 echo (set_color $foreground)"│ "(set_color --bold $origin)"$icon_link Origin:   "(set_color $foreground)"$val_url$pad2"(set_color $foreground)" │"(set_color $foreground)
                 echo (set_color $foreground)"│ "(set_color --bold $rstatus)"$icon_stat Status:   "(set_color $foreground)"$val_stat$pad3"(set_color $foreground)" │"(set_color $foreground)
                 echo (set_color $foreground)"╰$border╯"(set_color $foreground)
                 return $clone_ok
+
+##==============[Confirmation Prompt]==##
+                tput cnorm # Restore hidden cursor
+                if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
+                    set -l prompt_msg "Enter cryopod [$val_repo]? "
+                    set -l prompt_width (math (string length -- "$prompt_msg") + 3)
+                    set -l prompt_border (string repeat -n $prompt_width "─")
+
+                    # Draw the top border, middle row with right border, and bottom border
+                    echo (set_color $foreground)"╭$prompt_border╮"
+                    printf "%s│ %s%s %s│\n" (set_color $foreground) (set_color $specimen) "$prompt_msg" (set_color $foreground)
+                    echo (set_color $foreground)"╰$prompt_border╯"(set_color normal)
+
+                    # Move cursor up 2 lines and right to sit just before the closing "│"
+                    tput cuu 2
+                    tput cuf (math $prompt_width)
+
+##==========[Set boxes for confirmation]
+    		printf "┌─────────────────────┐ ┌────────────────┐ \n"
+    		printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │ \n"
+    		printf "└─────────────────────┘ └────────────────┘ \n"
+
+                    while true
+                        read -l -n 1 confirm
+
+                        # Pressing Enter confirms
+                        if test -z "$confirm"
+                            tput cud 2 # Move cursor below the box
+                            printf "\r"
+                            cd "$val_repo"
+                            break
+                        # Pressing q or Q cancels
+                        else if string match -qi "q" "$confirm"
+                            tput cud 2 # Move cursor below the box
+                            printf "\r"
+                            cd "$orig_dir"
+                            break
+                        end
+                    end
+                else
+                    cd "$orig_dir"
+                end
+
+                return $clone_ok
+end
 end
