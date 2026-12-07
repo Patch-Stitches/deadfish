@@ -21,7 +21,6 @@ function klone --description "Safely clone and store your specimen"
             case '-*'
                 # Ignore other flags
             case '*'
-                # Normalize https://github.com to github.com so git never trips on redirects
                 set -l clean_arg (string replace -r '^https?://www\.github\.com/' 'https://github.com' -- "$arg")
                 set -a args $clean_arg
         end
