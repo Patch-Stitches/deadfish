@@ -21,19 +21,21 @@ function klone --description "Safely clone and store your specimen"
             case '-*'
                 # Ignore other flags
             case '*'
-                set -a args $arg
+                # Normalize https://github.com to github.com so git never trips on redirects
+                set -l clean_arg (string replace -r '^https?://www\.github\.com/' 'https://github.com' -- "$arg")
+                set -a args $clean_arg
         end
     end
 
     set -l repo_valid 1
     if test (count $args) -ge 1 -a $skip_next -eq 0
         if test "$val_branch" != "default"
-            # Check if both the repo AND the specific branch exist on GitHub
-            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --heads "$args[1]" "$val_branch" >/dev/null 2>&1
+            # Verify both the repo AND the branch/tag exist on GitHub
+            env GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" "$val_branch" >/dev/null 2>&1
             set repo_valid $status
         else
-            # Check if the repo itself exists on GitHub
-            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" >/dev/null 2>&1
+            # Verify the repo itself exists on GitHub
+            env GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$args[1]" >/dev/null 2>&1
             set repo_valid $status
         end
     end
@@ -85,7 +87,6 @@ function klone --description "Safely clone and store your specimen"
 ##==========[Box Values]
             set -l val_repo "NULL"
             set -l val_url "NULL"
-			set -l val_branch "Null"
             set -l val_stat "Failed"
             set -l clone_ok 1
 
@@ -122,6 +123,7 @@ tput cuu 2
     	set idx (math "$idx % $num_bars + 1")
     	sleep 0.1
 	end
+    wait $clone_pid 2>/dev/null
 
 ##==[Move to the top border, then clear the box and everything below it]
 	tput cuu 2
