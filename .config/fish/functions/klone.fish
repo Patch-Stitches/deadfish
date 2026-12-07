@@ -219,23 +219,33 @@ tput cuu 2
 ##==========[Park cursor in the small box]
             tput cuu 5
             tput cuf (math $prompt_width + 5)
+            tput sc
             tput civis
 
 ##==========[Read single keypress safely without breaking terminal formatting]
             while true
-                read -n 1 -s char
+                read -n 1 -s -P "" char
+                tput rc
                 # Check for Enter (empty string when Enter is pressed in Fish read)
                 if test -z "$char" -o "$char" = \r -o "$char" = \n
-                    printf "%s✔%s" (set_color $specimen) (set_color normal)
-                    tput cud 5
-                    printf "\r"
+                    printf "%s✔%s │\n" (set_color $specimen) (set_color normal)
+                    set_color $foreground
+                    printf "╰%s╯ ╰───╯\n" "$prompt_border"
+                    printf "┌─────────────────────┐ ┌────────────────┐\n"
+                    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                    printf "└─────────────────────┘ └────────────────┘\n"
+                    set_color normal
                     cd "$val_repo"
                     break
                 # Check for q or Q
                 else if string match -qi "q" "$char"
-                    printf "%s🗙%s" (set_color $specimen) (set_color normal)
-                    tput cud 5
-                    printf "\r"
+                    printf "%s🗙%s │\n" (set_color $specimen) (set_color normal)
+                    set_color $foreground
+                    printf "╰%s╯ ╰───╯\n" "$prompt_border"
+                    printf "┌─────────────────────┐ ┌────────────────┐\n"
+                    printf "│ [Enter]: Konfirm... │ │ [Q]: Kancel... │\n"
+                    printf "└─────────────────────┘ └────────────────┘\n"
+                    set_color normal
                     cd "$orig_dir"
                     break
                 end
