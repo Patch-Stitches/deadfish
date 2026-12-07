@@ -173,7 +173,6 @@ printf '\r\033[J'
                 echo (set_color $foreground)"│ "(set_color --bold $origin)"$icon_link Origin:   "(set_color $foreground)"$val_url$pad2"(set_color $foreground)" │"(set_color $foreground)
                 echo (set_color $foreground)"│ "(set_color --bold $rstatus)"$icon_stat Status:   "(set_color $foreground)"$val_stat$pad3"(set_color $foreground)" │"(set_color $foreground)
                 echo (set_color $foreground)"╰$border╯"(set_color $foreground)
-                return $clone_ok
 
 ##==============[Confirmation Prompt]==##
                 tput cnorm # Restore hidden cursor
@@ -211,5 +210,4 @@ printf '\r\033[J'
                 end
 
                 return $clone_ok
-end
 end
