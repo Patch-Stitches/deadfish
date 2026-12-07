@@ -1,6 +1,9 @@
 ## Function to clone a github repo to ~/Downloads/temp and cd into it after cloning
 ##[Klone] 
 function klone --description "Safely clone and store your specimen"
+##==[Get the orginal directory and cd home to prevent errors]
+    set -l orig_dir (pwd)
+	cd
 ##==[Parse arguments and verify repo/branch exists on remote]
     set -l args
     set -l val_branch "default"
@@ -48,8 +51,8 @@ function klone --description "Safely clone and store your specimen"
         return 1
     end
 
-##===[Set Original directory, Create Temp folder and cd into it]
-    set -l orig_dir (pwd)
+##===[Go back to Original directory, Create Temp folder and cd into it]
+    cd $orig_dir
     set_color c97c44
     echo
     printf "┌────────────────────┐\n"
@@ -70,21 +73,25 @@ function klone --description "Safely clone and store your specimen"
 ##==========[Colors]
             set -l foreground   "FF504F"
             set -l specimen  "de733e"
+            set -l owner_col "d47841" 
             set -l origin    "c97c44"
-			set -l branch_col "c9883b"
+            set -l branch_col "c9883b"
             set -l rstatus    "c99438"
     
 ##==========[Icons]
             set -l icon_repo ""
+            set -l icon_owner "" 
             set -l icon_link ""
-			set -l icon_branch ""  
+            set -l icon_branch ""  
             set -l icon_stat ""
 
 ##==========[Box Values]
             set -l val_repo "NULL"
+            set -l val_owner "NULL" 
             set -l val_url "NULL"
             set -l val_stat "Failed"
             set -l clone_ok 1
+
 
 ##==[Git clone]
 	set -l status_file "/tmp/klone_status.$fish_pid"
@@ -150,7 +157,14 @@ tput cuu 2
             set val_url "$repo_url"
             set val_stat "Success"
 
-            # Read the actual checked-out branch name from the cloned repo
+##==========[Extract owner name]
+			set -l clean_url (string replace -r '/+$' '' -- "$repo_url")
+        	set -l owner_match (string match -r '[:/]([^/:]+)/[^/]+$' -- "$clean_url")
+        	if test (count $owner_match) -ge 2
+            	set val_owner "$owner_match[2]"
+        	end
+
+##==========[Read the actual checked-out branch name from the cloned repo]
             set -l detected_branch (git -C "$repo_dir" branch --show-current 2>/dev/null)
             if test -n "$detected_branch"
                 set val_branch "$detected_branch"
@@ -161,18 +175,20 @@ tput cuu 2
 ##==[Klone Report box]
 ##====[Plain text lines to measure exact length]
         set -l line1 "$icon_repo Specimen: $val_repo"
-        set -l line2 "$icon_link Origin:   $val_url"
-        set -l line3 "$icon_branch Branch:   $val_branch"
-        set -l line4 "$icon_stat Status:   $val_stat"
+        set -l line2 "$icon_owner Owner:    $val_owner"
+        set -l line3 "$icon_link Origin:   $val_url"
+        set -l line4 "$icon_branch Branch:   $val_branch"
+        set -l line5 "$icon_stat Status:   $val_stat"
 
 ##====[Find the longest line to set dynamic box width]
         set -l len1 (string length -- "$line1")
         set -l len2 (string length -- "$line2")
         set -l len3 (string length -- "$line3")
         set -l len4 (string length -- "$line4")
+        set -l len5 (string length -- "$line5")
 
         set -l max_len $len1
-        for l in $len2 $len3 $len4
+        for l in $len2 $len3 $len4 $len5
             if test $l -gt $max_len
                 set max_len $l
             end
@@ -183,6 +199,7 @@ tput cuu 2
     set -l pad2 (string repeat -n (math "$max_len - $len2") " ")
     set -l pad3 (string repeat -n (math "$max_len - $len3") " ")
     set -l pad4 (string repeat -n (math "$max_len - $len4") " ")
+    set -l pad5 (string repeat -n (math "$max_len - $len5") " ")
     set -l border (string repeat -n (math "$max_len + 2") "─")
 
 ##==[Check if NULL]
@@ -197,6 +214,7 @@ tput cuu 2
     else
         set foreground "503c61"
         set specimen  "8754ab"
+        set owner_col "7c4f9d"
         set origin    "724a8f"
         set branch_col    "624478"
         set rstatus    "624478"
@@ -213,16 +231,17 @@ tput cuu 2
     set_color $foreground
     printf "╭%s╮\n" "$border"
     printf "│ %s%s Specimen: %s%s%s%s │\n" (set_color --bold $specimen) "$icon_repo" (set_color --bold $foreground) "$val_repo" "$pad1" (set_color $foreground)
-    printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad2" (set_color $foreground)
-    printf "│ %s%s Branch:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad3" (set_color $foreground)
-    printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad4" (set_color $foreground)
+    printf "│ %s%s Type:     %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
+    printf "│ %s%s Creator:  %s%s%s%s │\n" (set_color --bold $owner_col) "$icon_owner" (set_color $foreground) "$val_owner" "$pad2" (set_color $foreground)
+    printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad3" (set_color $foreground)
+    printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad5" (set_color $foreground)
     printf "╰%s╯\n" "$border"
-    set_color normal
+    set_color $foreground
 
 ##==[Confirmation Prompt]==##
 
         if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
-            set -l prompt_msg "Enter cryopod [$val_repo]?"
+            set -l prompt_msg "Enter [$val_repo] cryopod?"
             set -l prompt_width (math (string length -- "$prompt_msg") + 2)
             set -l prompt_border (string repeat -n $prompt_width "─")
 
