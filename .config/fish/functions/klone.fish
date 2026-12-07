@@ -228,9 +228,9 @@ tput cuu 2
     set_color $foreground
     printf "╭%s╮\n" "$border"
     printf "│ %s%s Specimen: %s%s%s%s │\n" (set_color --bold $specimen) "$icon_repo" (set_color --bold $foreground) "$val_repo" "$pad1" (set_color $foreground)
-	printf "│ %s%s Creator:    %s%s%s%s │\n" (set_color --bold $owner_col) "$icon_owner" (set_color $foreground) "$val_owner" "$pad2" (set_color $foreground)
+    printf "│ %s%s Type:     %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
+	printf "│ %s%s Creator:  %s%s%s%s │\n" (set_color --bold $owner_col) "$icon_owner" (set_color $foreground) "$val_owner" "$pad2" (set_color $foreground)
     printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad3" (set_color $foreground)
-    printf "│ %s%s Type:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
     printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad5" (set_color $foreground)
     printf "╰%s╯\n" "$border"
     set_color $foreground
