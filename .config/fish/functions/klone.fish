@@ -202,7 +202,7 @@ tput cuu 2
 ##==[Check if NULL]
     if test "$val_repo" != "NULL"
         cat ~/.config/fish/ascii/face.txt
-		set -l message "Specimen ["(set_color --bold $specimen)"$val_repo"(set_color $foreground)"] type cloned successfully..."
+		set -l message "Specimen ["(set_color --bold $specimen)"$val_repo"(set_color $foreground)"] cloned successfully..."
 		set -l width (math (string length --visible -- "$message") + 2)
 		set -l tborder (string repeat --count $width -N '─')
 		printf '┌%s┐\n' $tborder
@@ -228,9 +228,9 @@ tput cuu 2
     set_color $foreground
     printf "╭%s╮\n" "$border"
     printf "│ %s%s Specimen: %s%s%s%s │\n" (set_color --bold $specimen) "$icon_repo" (set_color --bold $foreground) "$val_repo" "$pad1" (set_color $foreground)
-    printf "│ %s%s Type:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
 	printf "│ %s%s Creator:    %s%s%s%s │\n" (set_color --bold $owner_col) "$icon_owner" (set_color $foreground) "$val_owner" "$pad2" (set_color $foreground)
     printf "│ %s%s Origin:   %s%s%s%s │\n" (set_color --bold $origin) "$icon_link" (set_color $foreground) "$val_url" "$pad3" (set_color $foreground)
+    printf "│ %s%s Type:   %s%s%s%s │\n" (set_color --bold $branch_col) "$icon_branch" (set_color $foreground) "$val_branch" "$pad4" (set_color $foreground)
     printf "│ %s%s Status:   %s%s%s%s │\n" (set_color --bold $rstatus) "$icon_stat" (set_color $foreground) "$val_stat" "$pad5" (set_color $foreground)
     printf "╰%s╯\n" "$border"
     set_color $foreground
@@ -238,7 +238,7 @@ tput cuu 2
 ##==[Confirmation Prompt]==##
 
         if test "$clone_ok" -eq 0 -a "$val_repo" != "NULL"
-            set -l prompt_msg "Enter ["(set_color --bold $specimen)"$val_repo"(set_color $foreground)"] cryopod?"
+            set -l prompt_msg "Enter [$val_repo] cryopod?"
             set -l prompt_width (math (string length -- "$prompt_msg") + 2)
             set -l prompt_border (string repeat -n $prompt_width "─")
 
