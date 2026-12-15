@@ -76,22 +76,21 @@ function kompakt
 
         if test $total -gt 0
             set -l width 38
-            set -l percent (math "floor($processed * 100 / $total)")
             set -l filled (math "round($processed * $width / $total)")
 
-            # Left cap (filled if at least 1 segment is done)
+            # Left cap
             set -l left_cap \uee00
             if test $filled -ge 1
                 set left_cap \uee03
             end
 
-            # Right cap (filled only when completely full)
+            # Right cap
             set -l right_cap \uee02
             if test $filled -ge $width
                 set right_cap \uee05
             end
 
-            # Middle 36 segments
+            # Middle segments
             set -l mid_total (math "$width - 2")
             set -l mid_filled (math "max(0, min($mid_total, $filled - 1))")
             set -l mid_empty (math "$mid_total - $mid_filled")
@@ -102,12 +101,7 @@ function kompakt
                 (string repeat -n $mid_empty \uee01) \
                 $right_cap)
 
-            set -l bottom_row (tput lines)
-            set -l top_row (math "$bottom_row - 2")
-
-            printf "\033[u\033[2K \n"
-            printf "\033[2K %s \n" "$bar"
-            printf "\033[2K \033[u"
+            printf "\033[u\033[2K%s\033[u" "$bar"
         end
 
 ##======[Skip if the directory is empty]
