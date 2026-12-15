@@ -101,7 +101,10 @@ function kompakt
                 (string repeat -n $mid_empty \uee01) \
                 $right_cap)
 
-            printf "\033[u\033[2K%s\033[u" "$bar"
+            set -l bottom_row (tput lines)
+
+            # Save cursor -> jump to bottom row -> clear line -> print bar -> restore cursor
+            printf "\033[s\033[%d;1H\033[2K%s\033[u" $bottom_row "$bar"
         end
 
 ##======[Skip if the directory is empty]
