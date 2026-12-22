@@ -126,16 +126,6 @@ printf "  │ Deadfish Installer │   │  │\n"
 printf "  └────────────────────┘   └───┘\n"
 printf "\n"
 
-printf "  ┌──────────────────────────────────────────────────┐\n"
-printf "  │ This will copy the repo's .config folder into %s │\n"  "$DEST_CONFIG"
-printf "  └──────────────────────────────────────────────────┘\n"
-printf "\n"
-
-printf "  ┌──────────────────────────────┐\n"
-printf "  │ and overwrite existing files │\n"
-printf "  └──────────────────────────────┘\n"
-printf "\n"
-
 printf "  ┌───────────────────────────┐   ┌──────────────────────────────┐\n"
 printf "  │ Press [Enter] to continue │   │ Press [Q] / [Ctrl+C] to quit │\n"
 printf "  └───────────────────────────┘   └──────────────────────────────┘\n"
