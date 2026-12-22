@@ -6,14 +6,6 @@ REPO_URL="https://github.com/Patch-Stitches/deadfish"
 DEST_CONFIG="$HOME/.config"
 TEMP_DIR=""
 
-# Colors for terminal output
-BOLD='\033[1m'
-CYAN='\033[0;36m'
-GREEN='\033[0;32m'
-YELLOW='\033[0;33m'
-RED='\033[0;31m'
-RESET='\033[0m'
-
 # Cleanup temp directory on exit if created
 cleanup() {
   if [ -n "$TEMP_DIR" ] && [ -d "$TEMP_DIR" ]; then
@@ -24,10 +16,24 @@ trap cleanup EXIT
 
 # Handle Ctrl+C cleanly
 handle_sigint() {
-  printf "\n${YELLOW}Installation cancelled.${RESET}\n"
+  printf "\nInstallation cancelled.\n"
   exit 130
 }
 trap handle_sigint INT
+
+# ==============================================
+# [Formula to set hex values as the print color]
+# ==============================================
+set_hex() {
+    local hex="${1#\#}"
+    
+    local r=$((16#${hex:0:2}))
+    local g=$((16#${hex:2:2}))
+    local b=$((16#${hex:4:2}))
+    
+    printf "\033[38;2;%d;%d;%dm" "$r" "$g" "$b"
+}
+
 
 # ========================================================================
 # Reusable Box-Drawing Progress Bar Function
@@ -88,28 +94,30 @@ draw_report_box() {
   local border=""
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
-  printf "\n  ${GREEN}┏%s┓${RESET}\n" "$border"
-  printf "  ${GREEN}┃${RESET} ${BOLD}%-$((box_width - 2))s${RESET} ${GREEN}┃${RESET}\n" "$title"
-  printf "  ${GREEN}┣%s┫${RESET}\n" "$border"
-  printf "  ${GREEN}┃${RESET} %-$((box_width - 2))s ${GREEN}┃${RESET}\n" "$subtitle"
+  printf "\n  ┏%s┓\n" "$border"
+  printf "  ┃ %-$((box_width - 2))s ┃\n" "$title"
+  printf "  ┣%s┫\n" "$border"
+  printf "  ┃ %-$((box_width - 2))s ┃\n" "$subtitle"
 
   if [ ${#funcs[@]} -eq 0 ]; then
-    printf "  ${GREEN}┃${RESET}   ${YELLOW}%-$((box_width - 4))s${RESET} ${GREEN}┃${RESET}\n" "No .fish files found"
+    printf "  ┃   %-$((box_width - 4))s ┃\n" "No .fish files found"
   else
     for fn in "${funcs[@]}"; do
-      printf "  ${GREEN}┃${RESET}   ${CYAN}•${RESET} %-$((box_width - 6))s ${GREEN}┃${RESET}\n" "$fn"
+      printf "  ┃   • %-$((box_width - 6))s ┃\n" "$fn"
     done
   fi
 
-  printf "  ${GREEN}┗%s┛${RESET}\n\n" "$border"
+  printf "  ┗%s┛\n\n" "$border"
 }
 
 # ========================================================================
 # 1. Confirmation Prompt (Enter to confirm, Q or Ctrl+C to quit)
 # ========================================================================
-printf "\n${BOLD}Deadfish Installer${RESET}\n"
-printf "This will copy the repo's ${CYAN}.config${RESET} folder into ${CYAN}%s${RESET} and overwrite existing files.\n" "$DEST_CONFIG"
-printf "Press ${GREEN}[Enter]${RESET} to continue or ${YELLOW}[Q]${RESET} / ${YELLOW}[Ctrl+C]${RESET} to quit: "
+set_hex "#f5b642"
+
+printf "\nDeadfish Installer\n"
+printf "This will copy the repo's .config folder into %s and overwrite existing files.\n" "$DEST_CONFIG"
+printf "Press [Enter] to continue or [Q] / [Ctrl+C] to quit: "
 
 while true; do
   IFS= read -rsn1 key </dev/tty
@@ -118,7 +126,7 @@ while true; do
     printf "\n\n"
     break
   elif [[ "$key" == "q" || "$key" == "Q" ]]; then
-    printf "\n${YELLOW}Installation cancelled.${RESET}\n"
+    printf "\nInstallation cancelled.\n"
     exit 0
   fi
 done
@@ -145,7 +153,7 @@ else
   draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Cloning deadfish repository..." 0
   TEMP_DIR=$(mktemp -d)
   if ! git clone --quiet "$REPO_URL" "$TEMP_DIR"; then
-    printf "\n${RED}Error: Failed to clone repository from %s${RESET}\n" "$REPO_URL"
+    printf "\nError: Failed to clone repository from %s\n" "$REPO_URL"
     exit 1
   fi
   SOURCE_CONFIG="$TEMP_DIR/.config"
@@ -161,8 +169,6 @@ sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
 draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Copying repo .config into ~/.config..." 1
-# Copying "$SOURCE_CONFIG/." merges the repo's .config contents (fish/) into ~/.config
-# and overwrites matching files without touching unrelated folders in ~/.config
 cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
 sleep 0.2
 
@@ -187,4 +193,6 @@ draw_progress_bar "$TOTAL_STEPS" "$TOTAL_STEPS" "Installation complete!" 1
 # ========================================================================
 # 4. Output Report Box
 # ========================================================================
+set_hex "#cf4e4e"
+
 draw_report_box "${ADDED_FUNCTIONS[@]}"
