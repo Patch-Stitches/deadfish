@@ -6,22 +6,27 @@ REPO_URL="https://github.com/Patch-Stitches/deadfish"
 DEST_CONFIG="$HOME/.config"
 TEMP_DIR=""
 
-# Cleanup temp directory on exit if created
+# Cleanup temp directory on exit and reset terminal color
 cleanup() {
   if [ -n "$TEMP_DIR" ] && [ -d "$TEMP_DIR" ]; then
     rm -rf "$TEMP_DIR"
   fi
+  printf "\033[0m"
 }
 trap cleanup EXIT
 
+# Print cancellation box
+print_cancel_box() {
+  printf "\n"
+  printf "  ┌──────────────────────┐   ┌───┐\n"
+  printf "  │ Instalation Canceled │   │  │\n"
+  printf "  └──────────────────────┘   └───┘\n"
+  printf "\n"
+}
+
 # Handle Ctrl+C cleanly
 handle_sigint() {
-
-printf "\n"
-printf "  ┌──────────────────────┐   ┌───┐\n"
-printf "  │ Instalation Canceled │   │  │\n"
-printf "  └──────────────────────┘   └───┘\n"
-printf "\n"
+  print_cancel_box
   exit 130
 }
 trap handle_sigint INT
@@ -88,7 +93,7 @@ draw_report_box() {
   local subtitle="Added Fish Functions:"
   local box_width=46
 
-  # Adjust width if any function name is unusually long
+  # Adjust width if any function name (+ status tag) is unusually long
   for fn in "${funcs[@]}"; do
     local line_len=$((${#fn} + 6))
     if [ "$line_len" -gt "$box_width" ]; then
@@ -138,7 +143,7 @@ while true; do
     printf "\n\n"
     break
   elif [[ "$key" == "q" || "$key" == "Q" ]]; then
-    printf "\nInstallation cancelled.\n"
+    print_cancel_box
     exit 0
   fi
 done
@@ -172,8 +177,30 @@ else
 fi
 
 # ========================================================================
-# 3. Copy Repo .config to ~/.config & Gather Functions
+# 3. Check Existing Functions & Copy Repo .config to ~/.config
 # ========================================================================
+CURRENT_STEP=$((CURRENT_STEP + 1))
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Checking existing Fish functions..." 1
+
+ADDED_FUNCTIONS=()
+SRC_FUNC_DIR="$SOURCE_CONFIG/fish/functions"
+DEST_FUNC_DIR="$ABS_DEST/fish/functions"
+
+if [ -d "$SRC_FUNC_DIR" ]; then
+  for file in "$SRC_FUNC_DIR"/*.fish; do
+    [ -e "$file" ] || continue
+    base=$(basename "$file")
+    name="${base%.fish}"
+
+    if [ -e "$DEST_FUNC_DIR/$base" ]; then
+      ADDED_FUNCTIONS+=("$name (updated)")
+    else
+      ADDED_FUNCTIONS+=("$name")
+    fi
+  done
+fi
+sleep 0.2
+
 CURRENT_STEP=$((CURRENT_STEP + 1))
 draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Verifying ~/.config target..." 1
 mkdir -p "$ABS_DEST"
@@ -182,21 +209,6 @@ sleep 0.2
 CURRENT_STEP=$((CURRENT_STEP + 1))
 draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Copying repo .config into ~/.config..." 1
 cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
-sleep 0.2
-
-CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Scanning installed Fish functions..." 1
-
-ADDED_FUNCTIONS=()
-FUNC_DIR="$SOURCE_CONFIG/fish/functions"
-
-if [ -d "$FUNC_DIR" ]; then
-  for file in "$FUNC_DIR"/*.fish; do
-    [ -e "$file" ] || continue
-    filename=$(basename "$file" .fish)
-    ADDED_FUNCTIONS+=("$filename")
-  done
-fi
 sleep 0.2
 
 # Finalize bar label
