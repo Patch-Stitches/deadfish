@@ -2,7 +2,7 @@
 
 set -e
 
-REPO_URL="https://github.com/Patch-Stitches/deadfish"
+REPO_URL="https://github.com"
 DEST_CONFIG="$HOME/.config"
 TEMP_DIR=""
 
@@ -21,6 +21,13 @@ cleanup() {
   fi
 }
 trap cleanup EXIT
+
+# Handle Ctrl+C cleanly
+handle_sigint() {
+  printf "\n${YELLOW}Installation cancelled.${RESET}\n"
+  exit 130
+}
+trap handle_sigint INT
 
 # ========================================================================
 # Reusable Box-Drawing Progress Bar Function
@@ -98,32 +105,38 @@ draw_report_box() {
 }
 
 # ========================================================================
-# 1. Confirmation Prompt
+# 1. Confirmation Prompt (Enter to confirm, Q or Ctrl+C to quit)
 # ========================================================================
 printf "\n${BOLD}Deadfish Installer${RESET}\n"
-printf "This will copy ${CYAN}.config${RESET} into ${CYAN}%s${RESET} (overwriting matching files).\n" "$DEST_CONFIG"
-read -r -p "Do you want to continue? [y/N]: " response </dev/tty
+printf "This will copy the repo's ${CYAN}.config${RESET} folder into ${CYAN}%s${RESET} and overwrite existing files.\n" "$DEST_CONFIG"
+printf "Press ${GREEN}[Enter]${RESET} to continue or ${YELLOW}[Q]${RESET} / ${YELLOW}[Ctrl+C]${RESET} to quit: "
 
-case "$response" in
-  [yY][eE][sS]|[yY])
-    echo ""
-    ;;
-  *)
-    printf "${YELLOW}Installation cancelled.${RESET}\n"
+while true; do
+  IFS= read -rsn1 key </dev/tty
+  if [[ -z "$key" ]]; then
+    # Enter key pressed
+    printf "\n\n"
+    break
+  elif [[ "$key" == "q" || "$key" == "Q" ]]; then
+    printf "\n${YELLOW}Installation cancelled.${RESET}\n"
     exit 0
-    ;;
-esac
+  fi
+done
 
 # ========================================================================
 # 2. Locate or Fetch Repository Files
 # ========================================================================
-# Check if script is being run locally inside the cloned repo
-if [ -d "./.config/fish" ]; then
-  SOURCE_CONFIG="./.config"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+mkdir -p "$DEST_CONFIG"
+ABS_DEST="$(cd "$DEST_CONFIG" && pwd -P)"
+
+# Only use local .config if it exists next to the script AND is not ~/.config itself
+if [ -d "$SCRIPT_DIR/.config/fish" ] && [ "$SCRIPT_DIR/.config" != "$ABS_DEST" ]; then
+  SOURCE_CONFIG="$SCRIPT_DIR/.config"
   TOTAL_STEPS=3
   CURRENT_STEP=0
 
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Preparing local files..." 0
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Preparing local repo files..." 0
   sleep 0.2
 else
   TOTAL_STEPS=4
@@ -139,16 +152,18 @@ else
 fi
 
 # ========================================================================
-# 3. Copy .config to ~/.config & Gather Functions
+# 3. Copy Repo .config to ~/.config & Gather Functions
 # ========================================================================
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Ensuring ~/.config directory exists..." 1
-mkdir -p "$DEST_CONFIG"
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Verifying ~/.config target..." 1
+mkdir -p "$ABS_DEST"
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Copying .config files to ~/.config..." 1
-cp -R "$SOURCE_CONFIG/"* "$DEST_CONFIG/"
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Copying repo .config into ~/.config..." 1
+# Copying "$SOURCE_CONFIG/." merges the repo's .config contents (fish/) into ~/.config
+# and overwrites matching files without touching unrelated folders in ~/.config
+cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
