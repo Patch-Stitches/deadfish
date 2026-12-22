@@ -16,7 +16,12 @@ trap cleanup EXIT
 
 # Handle Ctrl+C cleanly
 handle_sigint() {
-  printf "\nInstallation cancelled.\n"
+
+printf "\n"
+printf "  ┌──────────────────────┐   ┌───┐\n"
+printf "  │ Instalation Canceled │   │  │\n"
+printf "  └──────────────────────┘   └───┘\n"
+printf "\n"
   exit 130
 }
 trap handle_sigint INT
@@ -115,9 +120,26 @@ draw_report_box() {
 # ========================================================================
 set_hex "#f5b642"
 
-printf "\nDeadfish Installer\n"
-printf "This will copy the repo's .config folder into %s and overwrite existing files.\n" "$DEST_CONFIG"
-printf "Press [Enter] to continue or [Q] / [Ctrl+C] to quit: "
+printf "\n"
+printf "  ┌────────────────────┐   ┌───┐\n"
+printf "  │ Deadfish Installer │   │  │\n"
+printf "  └────────────────────┘   └───┘\n"
+printf "\n"
+
+printf "  ┌──────────────────────────────────────────────────┐\n"
+printf "  │ This will copy the repo's .config folder into %s │\n"  "$DEST_CONFIG"
+printf "  └──────────────────────────────────────────────────┘\n"
+printf "\n"
+
+printf "  ┌──────────────────────────────┐\n"
+printf "  │ and overwrite existing files │\n"
+printf "  └──────────────────────────────┘\n"
+printf "\n"
+
+printf "  ┌───────────────────────────┐   ┌──────────────────────────────┐\n"
+printf "  │ Press [Enter] to continue │   │ Press [Q] / [Ctrl+C] to quit │\n"
+printf "  └───────────────────────────┘   └──────────────────────────────┘\n"
+printf "\n"
 
 while true; do
   IFS= read -rsn1 key </dev/tty
