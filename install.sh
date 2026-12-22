@@ -193,7 +193,7 @@ if [ -d "$SRC_FUNC_DIR" ]; then
     name="${base%.fish}"
 
     if [ -e "$DEST_FUNC_DIR/$base" ]; then
-      ADDED_FUNCTIONS+=("$name (updated)")
+      ADDED_FUNCTIONS+=("$name 󰚰")
     else
       ADDED_FUNCTIONS+=("$name")
     fi
