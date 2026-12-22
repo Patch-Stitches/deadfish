@@ -2,7 +2,7 @@
 
 set -e
 
-REPO_URL="https://github.com"
+REPO_URL="https://github.com/Patch-Stitches/deadfish"
 DEST_CONFIG="$HOME/.config"
 TEMP_DIR=""
 
