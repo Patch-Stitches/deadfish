@@ -18,7 +18,7 @@ trap cleanup EXIT
 # Print cancellation box
 print_cancel_box() {
   printf "  ┌──────────────────────┬───┐\n"
-  printf "  │ Instalation Canceled │  │\n"
+  printf "  │ Instalation Canceled │  │\n"
   printf "  └──────────────────────┴───┘\n"
 }
 
@@ -133,13 +133,9 @@ printf "  ┃ █▀▄ █▀▀ ▄▀█ █▀▄ █▀▀ █ █▀ █ �
 printf "  ┃ █▄▀ ██▄ █▀█ █▄▀ █▀  █ ▄█ █▀█   █ █ ▀█ ▄█  █  █▀█ █▄▄ █▄▄ ██▄ █▀▄ ┃\n"
 printf "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n"
 
-printf "  ┏━━━━━━━━━━━━━━━━━━┳━━━┓\n"
-printf "  ┃ Enter to confirm ┃ 󰘌 ┃\n"
-printf "  ┗━━━━━━━━━━━━━━━━━━┻━━━┛\n"
-
-printf "  ┏━━━━━━━━━━━━━━━━━━━━━━┳━━━┓\n"
-printf "  ┃ Q / CTRL + C to quit ┃ 󰘌 ┃\n"
-printf "  ┗━━━━━━━━━━━━━━━━━━━━━━┻━━━┛\n"
+printf "  ┏━━━━━━━━━━━━━━━━━━┯━━━┓ ┏━━━━━━━━━━━━━━━━━━━━━━┯━━━┓\n"
+printf "  ┃ Enter to confirm │ 󰘌 ┃ ┃ Q / CTRL + C to quit │  ┃\n"
+printf "  ┗━━━━━━━━━━━━━━━━━━┷━━━┛ ┗━━━━━━━━━━━━━━━━━━━━━━┷━━━┛\n"
 
 while true; do
   IFS= read -rsn1 key </dev/tty
