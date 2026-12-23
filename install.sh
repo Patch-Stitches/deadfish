@@ -91,7 +91,7 @@ draw_report_box() {
   local funcs=("$@")
   local title="󰍜 Deadfish Checkout"
   local subtitle=" Funktions:"
-  local box_width=36
+  local box_width=28
 
   # Adjust width if any function name (+ status tag) is unusually long
   for fn in "${funcs[@]}"; do
@@ -105,9 +105,9 @@ draw_report_box() {
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
   printf "\n  ┏%s┓\n" "$border"
-  printf "  ┃ %-$((box_width - 2))s ┃\n" "$title"
+  printf "  ┃ %-$((box_width - 5))s ┃\n" "$title"
   printf "  ┣%s┫\n" "$border"
-  printf "  ┃ %-$((box_width - 2))s ┃\n" "$subtitle"
+  printf "  ┃ %-$((box_width - 4))s ┃\n" "$subtitle"
 
   if [ ${#funcs[@]} -eq 0 ]; then
     printf "  ┃   %-$((box_width - 4))s ┃\n" "No .fish files found"
