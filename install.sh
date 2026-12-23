@@ -105,12 +105,12 @@ draw_report_box() {
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
   printf "\n  ┏%s┓\n" "$border"
-  printf "  ┃ %-$((box_width - 5))s ┃\n" "$title"
+  printf "  ┃ %-$((box_width - 0))s ┃\n" "$title"
   printf "  ┣%s┫\n" "$border"
-  printf "  ┃ %-$((box_width - 4))s ┃\n" "$subtitle"
+  printf "  ┃ %-$((box_width - 0))s ┃\n" "$subtitle"
 
   if [ ${#funcs[@]} -eq 0 ]; then
-    printf "  ┃   %-$((box_width - 4))s ┃\n" "No .fish files found"
+    printf "  ┃   %-$((box_width - 0))s ┃\n" "No .fish files found"
   else
     for fn in "${funcs[@]}"; do
       printf "  ┃   • %-$((box_width - 3))s ┃\n" "$fn"
