@@ -89,8 +89,8 @@ draw_progress_bar() {
 # ========================================================================
 draw_report_box() {
   local funcs=("$@")
-  local title="Deadfish Installation Report"
-  local subtitle="Added Fish Functions:"
+  local title="󰍜 Deadfish Checkout"
+  local subtitle=" Funktions:"
   local box_width=36
 
   # Adjust width if any function name (+ status tag) is unusually long
@@ -130,14 +130,14 @@ printf "\n"
 curl -s "https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/.config/fish/ascii/fish.txt"
 
 printf "\n"
-printf "  ┌────────────────────┐   ┌───┐\n"
-printf "  │ Deadfish Installer │   │  │\n"
-printf "  └────────────────────┘   └───┘\n"
+printf "  ┌────────────────────┐   ┌────┐\n"
+printf "  │ Deadfish Installer │   │   │\n"
+printf "  └────────────────────┘   └────┘\n"
 printf "\n"
 
-printf "  ┌───────────────────────────┐   ┌──────────────────────────────┐\n"
-printf "  │ Press [Enter] to continue │   │ Press [Q] / [Ctrl+C] to quit │\n"
-printf "  └───────────────────────────┘   └──────────────────────────────┘\n"
+printf "  ┌─────────────────────────────┐   ┌────────────────────────────────┐\n"
+printf "  │ Press [Enter] to continue ↵ │   │ Press [Q] / [Ctrl+C] to quit  │\n"
+printf "  └─────────────────────────────┘   └────────────────────────────────┘\n"
 printf "\n"
 
 while true; do
@@ -165,16 +165,16 @@ if [ -d "$SCRIPT_DIR/.config/fish" ] && [ "$SCRIPT_DIR/.config" != "$ABS_DEST" ]
   TOTAL_STEPS=3
   CURRENT_STEP=0
 
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Preparing local repo files..." 0
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Preparing local repo files..." 0
   sleep 0.2
 else
   TOTAL_STEPS=4
   CURRENT_STEP=0
 
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Cloning deadfish repository..." 0
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Cloning deadfish repository..." 0
   TEMP_DIR=$(mktemp -d)
   if ! git clone --quiet "$REPO_URL" "$TEMP_DIR"; then
-    printf "\nError: Failed to clone repository from %s\n" "$REPO_URL"
+    printf "\n Error: Failed to clone repository from %s\n" "$REPO_URL"
     exit 1
   fi
   SOURCE_CONFIG="$TEMP_DIR/.config"
@@ -184,7 +184,7 @@ fi
 # 3. Check Existing Functions & Copy Repo .config to ~/.config
 # ========================================================================
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Checking existing Fish functions..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Checking existing Fish functions..." 1
 
 ADDED_FUNCTIONS=()
 SRC_FUNC_DIR="$SOURCE_CONFIG/fish/functions"
@@ -206,17 +206,17 @@ fi
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Verifying ~/.config target..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󰥨 Verifying ~/.config target..." 1
 mkdir -p "$ABS_DEST"
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "Copying repo .config into ~/.config..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󱑾 Copying repo .config into ~/.config..." 1
 cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
 sleep 0.2
 
 # Finalize bar label
-draw_progress_bar "$TOTAL_STEPS" "$TOTAL_STEPS" "Installation complete!" 1
+draw_progress_bar "$TOTAL_STEPS" "$TOTAL_STEPS" " Installation complete!" 1
 
 # ========================================================================
 # 4. Output Report Box
