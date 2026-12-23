@@ -114,7 +114,7 @@ install_fish() {
 draw_report_box() {
   local funcs=("$@")
   local title="󰍜 Deadfish Checkout"
-  local subtitle=" Funktions:"
+  local subtitle="Funktions:"
   local box_width=25
 
   # Adjust width if any function name (+ status tag) is unusually long
@@ -128,7 +128,7 @@ draw_report_box() {
   local border=""
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
-  printf "\n  ┏%s┓\n" "$border"
+  printf "  ┏%s┓\n" "$border"
   printf "  ┃ %-$((box_width + 1))s ┃\n" "$title"
   printf "  ┣%s┫\n" "$border"
   printf "  ┃ %-$((box_width - 0))s ┃\n" "$subtitle"
