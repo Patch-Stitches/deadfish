@@ -115,7 +115,7 @@ draw_report_box() {
   local funcs=("$@")
   local title="   Deadfish Checkout"
   local subtitle=" Funktions:"
-  local box_width=28
+  local box_width=25
 
   # Adjust width if any function name (+ status tag) is unusually long
   for fn in "${funcs[@]}"; do
