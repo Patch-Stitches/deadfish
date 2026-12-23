@@ -42,7 +42,6 @@ set_hex() {
     printf "\033[38;2;%d;%d;%dm" "$r" "$g" "$b"
 }
 
-
 # ========================================================================
 # Reusable Box-Drawing Progress Bar Function
 # Usage: draw_progress_bar <current> <total> <label> [redraw: 1=yes, 0=no]
@@ -83,11 +82,38 @@ draw_progress_bar() {
 }
 
 # ========================================================================
+# Install Fish Shell Helper (Cross-Platform)
+# ========================================================================
+install_fish() {
+  local sudo_cmd=""
+  if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then
+    sudo_cmd="sudo"
+  fi
+
+  if command -v apt-get >/dev/null 2>&1; then
+    $sudo_cmd apt-get update -qq && $sudo_cmd apt-get install -y -qq fish >/dev/null
+  elif command -v dnf >/dev/null 2>&1; then
+    $sudo_cmd dnf install -y -q fish >/dev/null
+  elif command -v pacman >/dev/null 2>&1; then
+    $sudo_cmd pacman -Sy --noconfirm --quiet fish >/dev/null
+  elif command -v zypper >/dev/null 2>&1; then
+    $sudo_cmd zypper --non-interactive --quiet install fish >/dev/null
+  elif command -v apk >/dev/null 2>&1; then
+    $sudo_cmd apk add --quiet fish >/dev/null
+  elif command -v brew >/dev/null 2>&1; then
+    brew install --quiet fish >/dev/null
+  else
+    printf "\n Error: Unsupported package manager. Please install fish manually and re-run.\n"
+    exit 1
+  fi
+}
+
+# ========================================================================
 # Box-Drawing Report Function
 # ========================================================================
 draw_report_box() {
   local funcs=("$@")
-  local title="󰍜 Deadfish Checkout"
+  local title="   Deadfish Checkout"
   local subtitle=" Funktions:"
   local box_width=28
 
@@ -134,14 +160,12 @@ printf "  ┃ █▄▀ ██▄ █▀█ █▄▀ █▀  █ ▄█ █▀�
 printf "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n"
 
 printf "  ┏━━━━━━━━━━━━━━━━━━┯━━━┓ ┏━━━━━━━━━━━━━━━━━━━━━━┯━━━┓\n"
-printf "  ┃ Enter to confirm │ 󰘌 ┃ ┃ Q / CTRL + C to quit │  ┃\n"
+printf "  ┃ Enter to confirm │    ┃ ┃ Q / CTRL + C to quit │  ┃\n"
 printf "  ┗━━━━━━━━━━━━━━━━━━┷━━━┛ ┗━━━━━━━━━━━━━━━━━━━━━━┷━━━┛\n"
 
 while true; do
   IFS= read -rsn1 key </dev/tty
   if [[ -z "$key" ]]; then
-    # Enter key pressed
-    #printf "\n\n"
     break
   elif [[ "$key" == "q" || "$key" == "Q" ]]; then
     print_cancel_box
@@ -150,25 +174,50 @@ while true; do
 done
 
 # ========================================================================
-# 2. Locate or Fetch Repository Files
+# 2. Determine Step Count & Verify/Install Fish Shell
 # ========================================================================
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 mkdir -p "$DEST_CONFIG"
 ABS_DEST="$(cd "$DEST_CONFIG" && pwd -P)"
 
-# Only use local .config if it exists next to the script AND is not ~/.config itself
+# Determine if using local files or cloning remote repo
+USE_LOCAL=0
 if [ -d "$SCRIPT_DIR/.config/fish" ] && [ "$SCRIPT_DIR/.config" != "$ABS_DEST" ]; then
-  SOURCE_CONFIG="$SCRIPT_DIR/.config"
-  TOTAL_STEPS=3
-  CURRENT_STEP=0
+  USE_LOCAL=1
+  TOTAL_STEPS=4
+else
+  TOTAL_STEPS=5
+fi
+CURRENT_STEP=0
 
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Preparing local repo files..." 0
+# Check if fish is installed
+if ! command -v fish >/dev/null 2>&1; then
+  # Pre-authenticate sudo before drawing the progress bar so password prompts don't break tput
+  if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && ! command -v brew >/dev/null 2>&1; then
+    sudo -v
+  fi
+
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Fish not found. Installing fish..." 0
+  if ! install_fish; then
+    printf "\n Error: Failed to install fish.\n"
+    exit 1
+  fi
+else
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Fish shell detected..." 0
+  sleep 0.2
+fi
+
+# ========================================================================
+# 3. Locate or Fetch Repository Files
+# ========================================================================
+CURRENT_STEP=$((CURRENT_STEP + 1))
+
+if [ "$USE_LOCAL" -eq 1 ]; then
+  SOURCE_CONFIG="$SCRIPT_DIR/.config"
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Preparing local repo files..." 1
   sleep 0.2
 else
-  TOTAL_STEPS=4
-  CURRENT_STEP=0
-
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Cloning deadfish repository..." 0
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Cloning deadfish repository..." 1
   TEMP_DIR=$(mktemp -d)
   if ! git clone --quiet "$REPO_URL" "$TEMP_DIR"; then
     printf "\n Error: Failed to clone repository from %s\n" "$REPO_URL"
@@ -178,7 +227,7 @@ else
 fi
 
 # ========================================================================
-# 3. Check Existing Functions & Copy Repo .config to ~/.config
+# 4. Check Existing Functions & Copy Repo .config to ~/.config
 # ========================================================================
 CURRENT_STEP=$((CURRENT_STEP + 1))
 draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Checking existing Fish functions..." 1
@@ -194,7 +243,7 @@ if [ -d "$SRC_FUNC_DIR" ]; then
     name="${base%.fish}"
 
     if [ -e "$DEST_FUNC_DIR/$base" ]; then
-      ADDED_FUNCTIONS+=("$name 󰚰")
+      ADDED_FUNCTIONS+=("$name   ")
     else
       ADDED_FUNCTIONS+=("$name")
     fi
@@ -203,12 +252,12 @@ fi
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󰥨 Verifying ~/.config target..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Verifying ~/.config target..." 1
 mkdir -p "$ABS_DEST"
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󱑾 Copying repo .config into ~/.config..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Copying repo .config into ~/.config..." 1
 cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
 sleep 0.2
 
@@ -216,7 +265,7 @@ sleep 0.2
 draw_progress_bar "$TOTAL_STEPS" "$TOTAL_STEPS" " Installation complete!" 1
 
 # ========================================================================
-# 4. Output Report Box
+# 5. Output Report Box
 # ========================================================================
 set_hex "#cf4e4e"
 
