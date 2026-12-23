@@ -197,7 +197,7 @@ if ! command -v fish >/dev/null 2>&1; then
     sudo -v
   fi
 
-  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Fish not found. Installing fish..." 0
+  draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Fish not found. Installing fish..." 0
   if ! install_fish; then
     printf "\n Error: Failed to install fish.\n"
     exit 1
@@ -252,12 +252,12 @@ fi
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Verifying ~/.config target..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󰙅 Verifying ~/.config target..." 1
 mkdir -p "$ABS_DEST"
 sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
-draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "   Copying repo .config into ~/.config..." 1
+draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󱑾 Copying repo .config into ~/.config..." 1
 cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
 sleep 0.2
 
