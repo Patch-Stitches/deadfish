@@ -79,7 +79,7 @@ draw_progress_bar() {
   fi
 
   printf "  ┏%s┓\033[K\n" "$border"
-  printf "  ┃ %s%s ┃ %3d%% (%d/%d)\033[K\n" "$bar_filled" "$bar_empty" "$percent" "$current" "$total"
+  printf "  ┃ %s%s ┃   %3d%% (%d/%d)\033[K\n" "$bar_filled" "$bar_empty" "$percent" "$current" "$total"
   printf "  ┗%s┛ %s\033[K\n" "$border" "$label"
 }
 
@@ -104,7 +104,7 @@ draw_report_box() {
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
   printf "\n  ┏%s┓\n" "$border"
-  printf "  ┃ %-$((box_width - 0))s ┃\n" "$title"
+  printf "  ┃ %-$((box_width + 1))s ┃\n" "$title"
   printf "  ┣%s┫\n" "$border"
   printf "  ┃ %-$((box_width - 0))s ┃\n" "$subtitle"
 
