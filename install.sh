@@ -133,11 +133,10 @@ printf "\n"
 printf "  ┌────────────────────┐   ┌────┐\n"
 printf "  │ Deadfish Installer │   │   │\n"
 printf "  └────────────────────┘   └────┘\n"
-printf "\n"
 
-printf "  ┌─────────────────────────────┐   ┌────────────────────────────────┐\n"
-printf "  │ Press [Enter] to continue ↵ │   │ Press [Q] / [Ctrl+C] to quit  │\n"
-printf "  └─────────────────────────────┘   └────────────────────────────────┘\n"
+printf "  ┌───────────────────────────┐ ┌───┐   ┌──────────────────────────────┐ ┌───┐\n"
+printf "  │ Press [Enter] to continue │ │ ↵ │   │ Press [Q] / [Ctrl+C] to quit │ │  │\n"
+printf "  └───────────────────────────┘ └───┘   └──────────────────────────────┘ └───┘\n"
 printf "\n"
 
 while true; do
