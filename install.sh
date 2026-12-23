@@ -123,7 +123,11 @@ draw_report_box() {
 # ========================================================================
 # 1. Confirmation Prompt (Enter to confirm, Q or Ctrl+C to quit)
 # ========================================================================
-set_hex "#f5b642"
+set_hex "#cf664e"
+
+# Prints the ASCII art directly to the terminal
+printf "\n"
+curl -s "https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/.config/fish/ascii/fish.txt"
 
 printf "\n"
 printf "  ┌────────────────────┐   ┌───┐\n"
