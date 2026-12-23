@@ -91,7 +91,7 @@ draw_report_box() {
   local funcs=("$@")
   local title="Deadfish Installation Report"
   local subtitle="Added Fish Functions:"
-  local box_width=44
+  local box_width=36
 
   # Adjust width if any function name (+ status tag) is unusually long
   for fn in "${funcs[@]}"; do
@@ -113,7 +113,7 @@ draw_report_box() {
     printf "  ┃   %-$((box_width - 4))s ┃\n" "No .fish files found"
   else
     for fn in "${funcs[@]}"; do
-      printf "  ┃   • %-$((box_width - 4))s ┃\n" "$fn"
+      printf "  ┃   • %-$((box_width - 3))s ┃\n" "$fn"
     done
   fi
 
