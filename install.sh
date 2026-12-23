@@ -131,7 +131,7 @@ draw_report_box() {
   printf "  ┏%s┓\n" "$border"
   printf "  ┃ %-$((box_width + 1))s ┃\n" "$title"
   printf "  ┣%s┫\n" "$border"
-  printf "  ┃ %-$((box_width - 0))s ┃\n" "$subtitle"
+  printf "  ┃ %-$((box_width - 2))s ┃\n" "$subtitle"
 
   if [ ${#funcs[@]} -eq 0 ]; then
     printf "  ┃   %-$((box_width - 0))s ┃\n" "No .fish files found"
