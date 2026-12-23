@@ -113,7 +113,7 @@ install_fish() {
 # ========================================================================
 draw_report_box() {
   local funcs=("$@")
-  local title="   Deadfish Checkout"
+  local title="󰍜 Deadfish Checkout"
   local subtitle=" Funktions:"
   local box_width=25
 
