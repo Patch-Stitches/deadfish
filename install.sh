@@ -17,7 +17,6 @@ trap cleanup EXIT
 
 # Print cancellation box
 print_cancel_box() {
-  printf "\n"
   printf "  ┌──────────────────────┐   ┌───┐\n"
   printf "  │ Instalation Canceled │   │  │\n"
   printf "  └──────────────────────┘   └───┘\n"
@@ -130,9 +129,9 @@ printf "\n"
 curl -s "https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/.config/fish/ascii/fish.txt"
 
 printf "\n"
-printf "  ┌────────────────────┐   ┌────┐\n"
-printf "  │ Deadfish Installer │   │   │\n"
-printf "  └────────────────────┘   └────┘\n"
+printf "  ┌────────────────────┐ ┌────┐\n"
+printf "  │ Deadfish Installer │ │   │\n"
+printf "  └────────────────────┘ └────┘\n"
 
 printf "  ┌───────────────────────────┐ ┌───┐   ┌──────────────────────────────┐ ┌───┐\n"
 printf "  │ Press [Enter] to continue │ │ ↵ │   │ Press [Q] / [Ctrl+C] to quit │ │  │\n"
@@ -143,7 +142,7 @@ while true; do
   IFS= read -rsn1 key </dev/tty
   if [[ -z "$key" ]]; then
     # Enter key pressed
-    printf "\n\n"
+    #printf "\n\n"
     break
   elif [[ "$key" == "q" || "$key" == "Q" ]]; then
     print_cancel_box
