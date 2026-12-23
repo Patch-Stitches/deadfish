@@ -113,7 +113,7 @@ draw_report_box() {
     printf "  ┃   %-$((box_width - 4))s ┃\n" "No .fish files found"
   else
     for fn in "${funcs[@]}"; do
-      printf "  ┃   • %-$((box_width - 6))s ┃\n" "$fn"
+      printf "  ┃   • %-$((box_width - 4))s ┃\n" "$fn"
     done
   fi
 
