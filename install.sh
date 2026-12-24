@@ -117,9 +117,27 @@ draw_report_box() {
   local subtitle="Funktions:"
   local box_width=25
 
+# Helper to pad lines by visual character count rather than byte count
+  print_padded_line() {
+    local prefix="$1"
+    local text="$2"
+    # Adjust if your terminal renders Nerd Font icons as 2 columns wide instead of 1
+    local icon_extra_width="${3:-0}"
+
+    local current_len=$(( ${#prefix} + ${#text} + icon_extra_width ))
+    local pad_len=$(( box_width - current_len ))
+
+    local pad=""
+    if [ "$pad_len" -gt 0 ]; then
+      printf -v pad "%*s" "$pad_len" ""
+    fi
+
+    printf "  ┃%s%s%s┃\n" "$prefix" "$text" "$pad"
+  }
+
   # Adjust width if any function name (+ status tag) is unusually long
   for fn in "${funcs[@]}"; do
-    local line_len=$((${#fn} + 6))
+    local line_len=$(( ${#fn} + 6 ))
     if [ "$line_len" -gt "$box_width" ]; then
       box_width=$line_len
     fi
@@ -129,15 +147,15 @@ draw_report_box() {
   for ((i = 0; i < box_width; i++)); do border+="━"; done
 
   printf "  ┏%s┓\n" "$border"
-  printf "  ┃ %-$((box_width + 1))s ┃\n" "$title"
+  print_padded_line " " "$title" 0
   printf "  ┣%s┫\n" "$border"
-  printf "  ┃ %-$((box_width - 2))s ┃\n" "$subtitle"
+  print_padded_line " " "$subtitle" 0
 
   if [ ${#funcs[@]} -eq 0 ]; then
-    printf "  ┃   %-$((box_width - 0))s ┃\n" "No .fish files found"
+    print_padded_line "   " "No .fish files found" 0
   else
     for fn in "${funcs[@]}"; do
-      printf "  ┃   • %-$((box_width - 6))s ┃\n" "$fn"
+      print_padded_line "   • " "$fn" 0
     done
   fi
 
