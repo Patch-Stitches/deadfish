@@ -29,9 +29,7 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 ## Function Details
 
 <div align="center">
-  <h4>
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Klone" width="1" height="1">
-  </h4>
+<h4><sub><code><s>/Klone/</s></code></sub></h4>
 <pre>
 █▄▀ █   █▀█ █▄ █ █▀▀
 █ █ █▄▄ █▄█ █ ▀█ ██▄
@@ -49,15 +47,13 @@ At this moment cloning repos from branches works when running `klone -b <branch-
 - Fix the error when cloning from a Repo Branch
 
 ---
-<h4>
 <div align="center">
-<a id="kompakt"></a>
+<h4><sub><code><s>/Kompakt/</s></code></sub></h4>
 <pre>
 █▄▀ █▀█ █▀▄▀█ █▀█ ▄▀█ █▄▀ ▀█▀
 █ █ █▄█ █ ▀ █ █▀▀ █▀█ █ █  █ 
 </pre>
 </div>
-</h4>
 
 This function creates folders for different file types and moves the files within the directory to their respective folders.
 It has custom errors and a report at the end to show which files where moved to which folders.
