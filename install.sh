@@ -4,7 +4,11 @@ set -e
 
 REPO_URL="https://github.com/Patch-Stitches/deadfish"
 DEST_CONFIG="$HOME/.config"
+DEADFISH_LOG="/tmp/patchlog/deadfish_install.log"
 TEMP_DIR=""
+
+# Initialize/clear log file
+: > "$DEADFISH_LOG"
 
 # Cleanup temp directory on exit and reset terminal color
 cleanup() {
@@ -91,19 +95,19 @@ install_fish() {
   fi
 
   if command -v apt-get >/dev/null 2>&1; then
-    $sudo_cmd apt-get update -qq && $sudo_cmd apt-get install -y -qq fish >/dev/null
+    $sudo_cmd apt-get update >> "$DEADFISH_LOG" 2>&1 && $sudo_cmd apt-get install -y fish >> "$DEADFISH_LOG" 2>&1
   elif command -v dnf >/dev/null 2>&1; then
-    $sudo_cmd dnf install -y -q fish >/dev/null
+    $sudo_cmd dnf install -y fish >> "$DEADFISH_LOG" 2>&1
   elif command -v pacman >/dev/null 2>&1; then
-    $sudo_cmd pacman -Sy --noconfirm --quiet fish >/dev/null
+    $sudo_cmd pacman -Sy --noconfirm fish >> "$DEADFISH_LOG" 2>&1
   elif command -v zypper >/dev/null 2>&1; then
-    $sudo_cmd zypper --non-interactive --quiet install fish >/dev/null
+    $sudo_cmd zypper --non-interactive install fish >> "$DEADFISH_LOG" 2>&1
   elif command -v apk >/dev/null 2>&1; then
-    $sudo_cmd apk add --quiet fish >/dev/null
+    $sudo_cmd apk add fish >> "$DEADFISH_LOG" 2>&1
   elif command -v brew >/dev/null 2>&1; then
-    brew install --quiet fish >/dev/null
+    brew install fish >> "$DEADFISH_LOG" 2>&1
   else
-    printf "\n Error: Unsupported package manager. Please install fish manually and re-run.\n"
+    printf "\n\n [Deadfish]\n[Error]: Unsupported package manager. Please install fish manually and re-run.\n"
     exit 1
   fi
 }
@@ -217,7 +221,8 @@ if ! command -v fish >/dev/null 2>&1; then
 
   draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Fish not found. Installing fish..." 0
   if ! install_fish; then
-    printf "\n Error: Failed to install fish.\n"
+    echo -e "\n\n [Deadfish]\n[Error]: Failed to install fish. Check $DEADFISH_LOG for details:"
+    tail -n 15 "$DEADFISH_LOG"
     exit 1
   fi
 else
@@ -237,8 +242,9 @@ if [ "$USE_LOCAL" -eq 1 ]; then
 else
   draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" " Cloning deadfish repository..." 1
   TEMP_DIR=$(mktemp -d)
-  if ! git clone --quiet "$REPO_URL" "$TEMP_DIR"; then
-    printf "\n Error: Failed to clone repository from %s\n" "$REPO_URL"
+  if ! git clone "$REPO_URL" "$TEMP_DIR" >> "$DEADFISH_LOG" 2>&1; then
+    echo -e "\n\n [Deadfish]\n[Error]: Failed to clone repository from $REPO_URL. Check $DEADFISH_LOG for details:"
+    tail -n 15 "$DEADFISH_LOG"
     exit 1
   fi
   SOURCE_CONFIG="$TEMP_DIR/.config"
@@ -276,11 +282,16 @@ sleep 0.2
 
 CURRENT_STEP=$((CURRENT_STEP + 1))
 draw_progress_bar "$CURRENT_STEP" "$TOTAL_STEPS" "󱑾 Copying repo .config into ~/.config..." 1
-cp -rf "$SOURCE_CONFIG/." "$ABS_DEST/"
+if ! cp -rfv "$SOURCE_CONFIG/." "$ABS_DEST/" >> "$DEADFISH_LOG" 2>&1; then
+  echo -e "\n\n [Deadfish]\n[Error]: Failed to copy configuration files to $ABS_DEST. Check $DEADFISH_LOG for details:"
+  tail -n 15 "$DEADFISH_LOG"
+  exit 1
+fi
 sleep 0.2
 
 # Finalize bar label
 draw_progress_bar "$TOTAL_STEPS" "$TOTAL_STEPS" " Installation complete!" 1
+
 
 # ========================================================================
 # 5. Output Report Box
