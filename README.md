@@ -1,5 +1,16 @@
-# Dead Fish
+<div align="center">
+<pre>
+▄▄                                                               ▄▄                   
+█  ████▄  ▄▄▄▄▄  ▄▄▄  ▄▄▄▄  ▄▄▄▄▄ ▄▄  ▄▄▄▄ ▄▄ ▄▄   ▄█████ ██  ██  █  ▄▄▄▄▄ ▄▄    ▄▄   
+█  ██  ██ ██▄▄  ██▀██ ██▀██ ██▄▄  ██ ███▄▄ ██▄██   ▀▀▀▄▄▄ ██████  █  ██▄▄  ██    ██   
+█  ████▀  ██▄▄▄ ██▀██ ████▀ ██    ██ ▄▄██▀ ██ ██ ▄ █████▀ ██  ██  █  ██▄▄▄ ██▄▄▄ ██▄▄▄
+▀▀                                                               ▀▀                  ⠀
+</pre>
+
+
 Colections of fish functions to help my workflow (with some ascii art in the middle cause I like it)
+</div>
+
 ```                                                                               
 █▀█ ▄▀█ ▀█▀ █▀▀ █ █   █▀█ █▀                                                            ⠀⠀⠀⠀⠀⠀⠀  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀
 █▀▀ █▀█  █  █▄▄ █▀█ ▄ █▄█ ▄█ ▄ ▄ ▄                                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣾⠟⠛⠛⠛⠛⠛⠛⠶⣦⣤⡀⠀
@@ -19,12 +30,14 @@ Colections of fish functions to help my workflow (with some ascii art in the mid
 ```
 curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadfish.sh' -o /tmp/deadfish.sh && chmod +x /tmp/deadfish.sh && /tmp/deadfish.sh
 ```
-
 ## List of Functions
+<div align="center">
+  
 | Function | Description |
 |---|---|
 | `klone <Github-Url>` | Clone a github repo to ~/Downloads/temp and cd into the cloned folder |
 | `kompakt <Directory-Path>` | Organizes supported files in respective folder within the directory |
+</div>
 
 ## Function Details
 
