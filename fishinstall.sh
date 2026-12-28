@@ -4,8 +4,9 @@ set -e
 
 REPO_URL="https://github.com/Patch-Stitches/deadfish"
 DEST_CONFIG="$HOME/.config"
-DEADFISH_LOG="/tmp/patchlog/deadfish_install.log"
+DEADFISH_LOG="/tmp/deadfishlog/deadfish_install.log"
 TEMP_DIR=""
+mkdir /tmp/deadfishlog
 
 # Initialize/clear log file
 : > "$DEADFISH_LOG"
