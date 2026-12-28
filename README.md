@@ -27,12 +27,13 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 | `kompakt <Directory-Path>` | Organizes supported files in respective folder within the directory |
 
 ## Function Details
-<a name="Klone"></a>
+<a name="Klone">
 
 ```
 █▄▀ █   █▀█ █▄ █ █▀▀
 █ █ █▄▄ █▄█ █ ▀█ ██▄
 ```
+</a>
 
 This function creates a "temp" folder inside "\~/Downloads" and clones a github repo into it.
 The function has custom error codes for when it cannot find a repo or when the repo already exists in "\~/Downloads/temp".
