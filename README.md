@@ -27,13 +27,13 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 | `kompakt <Directory-Path>` | Organizes supported files in respective folder within the directory |
 
 ## Function Details
-<a name="Klone">
-
-```
+<div align="center">
+<a id="klone"></a>
+<pre>
 █▄▀ █   █▀█ █▄ █ █▀▀
 █ █ █▄▄ █▄█ █ ▀█ ██▄
-```
-</a>
+</pre>
+</div>
 
 This function creates a "temp" folder inside "\~/Downloads" and clones a github repo into it.
 The function has custom error codes for when it cannot find a repo or when the repo already exists in "\~/Downloads/temp".
@@ -46,12 +46,12 @@ At this moment cloning repos from branches works when running `klone -b <branch-
 - Fix the error when cloning from a Repo Branch
 
 ---
-<a name="Kompakt"></a>
-
-```
+<a id="kompakt"></a>
+<pre>
 █▄▀ █▀█ █▀▄▀█ █▀█ ▄▀█ █▄▀ ▀█▀
 █ █ █▄█ █ ▀ █ █▀▀ █▀█ █ █  █ 
-```
+</pre>
+
 This function creates folders for different file types and moves the files within the directory to their respective folders.
 It has custom errors and a report at the end to show which files where moved to which folders.
 This function can be run directly on a directory using `kompakt`. If you want to use it on a specific directory you can run `kompakt <Directory Path>`.
@@ -70,6 +70,8 @@ This function can be run directly on a directory using `kompakt`. If you want to
 
 > [!NOTE]
 A folder named "temp" will not be moved to "Folders" given that I usually use this function on my Downloads folder and it would conflict with the `klone` function, constantly moving the temp folder created by `klone`.
+
+</details>
 
 ## Examples [screenshots]
 <details>
