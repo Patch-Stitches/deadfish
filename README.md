@@ -1,9 +1,9 @@
 # Dead Fish
 Colections of fish functions to help my workflow (with some ascii art in the middle cause I like it)
 
-### Install script
+### Install [Deadfish.Sh]ell
 ```
-curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/fishinstall.sh' -o /tmp/fishinstall.sh && chmod +x /tmp/fishinstall.sh && /tmp/fishinstall.sh
+curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadfish.sh' -o /tmp/deadfish.sh && chmod +x /tmp/deadfish.sh && /tmp/deadfish.sh
 ```
 
 ## List of Functions
