@@ -3,7 +3,7 @@ Colections of fish functions to help my workflow (with some ascii art in the mid
 
 ### Install script
 ```
-curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/install.sh' -o /tmp/install.sh && chmod +x /tmp/install.sh && /tmp/install.sh
+curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/fishinstall.sh' -o /tmp/fishinstall.sh && chmod +x /tmp/fishinstall.sh && /tmp/fishinstall.sh
 ```
 
 ## List of Functions
