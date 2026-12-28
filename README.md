@@ -27,6 +27,7 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 | `kompakt <Directory-Path>` | Organizes supported files in respective folder within the directory |
 
 ## Function Details
+<h4>
 <div align="center">
 <a id="klone"></a>
 <pre>
@@ -34,6 +35,7 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 █ █ █▄▄ █▄█ █ ▀█ ██▄
 </pre>
 </div>
+</h4>
 
 This function creates a "temp" folder inside "\~/Downloads" and clones a github repo into it.
 The function has custom error codes for when it cannot find a repo or when the repo already exists in "\~/Downloads/temp".
@@ -46,11 +48,15 @@ At this moment cloning repos from branches works when running `klone -b <branch-
 - Fix the error when cloning from a Repo Branch
 
 ---
+<h4>
+<div align="center">
 <a id="kompakt"></a>
 <pre>
 █▄▀ █▀█ █▀▄▀█ █▀█ ▄▀█ █▄▀ ▀█▀
 █ █ █▄█ █ ▀ █ █▀▀ █▀█ █ █  █ 
 </pre>
+</div>
+</h4>
 
 This function creates folders for different file types and moves the files within the directory to their respective folders.
 It has custom errors and a report at the end to show which files where moved to which folders.
