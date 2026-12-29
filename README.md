@@ -12,19 +12,19 @@ Colections of fish functions to help my workflow (with some ascii art in the mid
 </div>
 
 ```                                                                               
-█▀█ ▄▀█ ▀█▀ █▀▀ █ █   █▀█ █▀                                                            ⠀⠀⠀⠀⠀⠀⠀  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀
-█▀▀ █▀█  █  █▄▄ █▀█ ▄ █▄█ ▄█ ▄ ▄ ▄                                                      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣾⠟⠛⠛⠛⠛⠛⠛⠶⣦⣤⡀⠀
-                                                                                       ⠀⠀⠀⠀⠀⠀⠀⢀⣤⣤⣄⣀⣀⣴⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀  ⠀⠀⠙⣿⡀
-▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀                                                ⠀⠀⠀⠀⠀⠀⣠⡾⠋⠉⠉⣿⣿⣿⣿⣿⣿⡇⠀⠀ ⠀⠀ ⠀⣶⠄⠀⠀  ⠀⣿⠁
-▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀                                                ⠀⠀⠀⠀⠀⠀⠛⠛⠶⣦⣾⣿⣿⣿⣿⣿⣿⣿⡀⠀  ⠐⠻⢶⣿⣤⣄⠀  ⢰⣿⠀
-██ ▄▄  ▄▄  ▄▄▄▄ ▄▄▄▄▄▄ ▄▄▄  ▄▄    ▄▄   ⠀⠀⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀  ⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡄⠀  ⠀⠾⠃⠀⠁  ⢀⣿⠃⠀
-██ ███▄██ ███▄▄   ██  ██▀██ ██    ██   ⠀⠀⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀       ⠀⡀⠀⠀⠀⣠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣄⡀⠀    ⠀⣠⡾⠁⠀⠀
-██ ██ ▀██ ▄▄██▀   ██  ██▀██ ██▄▄▄ ██▄▄▄ ⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀         ⣿⡟⠛⠛⠷⢶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⠟⠁⠀⠀⠀
-▄▄                                                               ▄▄                    ⠀⠙⠻⣦⣀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠛⠋⣿⠀⠀⠀⠀⠀
-█  ████▄  ▄▄▄▄▄  ▄▄▄  ▄▄▄▄  ▄▄▄▄▄ ▄▄  ▄▄▄▄ ▄▄ ▄▄   ▄█████ ██  ██  █  ▄▄▄▄▄ ▄▄    ▄▄    ⠀⠀⠀⠉⢿⡄⠀⠈⣽⠟⠛⠛⠛⢻⣿⠛⠛⠉⠉⠀⠀⠀⣀⣠⣿⠀⠀⠀⠀⠀
-█  ██  ██ ██▄▄  ██▀██ ██▀██ ██▄▄  ██ ███▄▄ ██▄██   ▀▀▀▄▄▄ ██████  █  ██▄▄  ██    ██    ⠀⠀⠀⠀⠸⣧⠀⣸⡟⠀⠀⠀⠀⢼⣿⣤⣤⣤⣴⠶⠾⠛⠛⠋⠁⠀⠀⠀⠀⠀
-█  ████▀  ██▄▄▄ ██▀██ ████▀ ██    ██ ▄▄██▀ ██ ██ ▄ █████▀ ██  ██  █  ██▄▄▄ ██▄▄▄ ██▄▄▄ ⠀⠀⠀⠀⠀⢻⣷⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-▀▀                                                               ▀▀                    ⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+█▀█ ▄▀█ ▀█▀ █▀▀ █ █   █▀█ █▀                                                         
+█▀▀ █▀█  █  █▄▄ █▀█ ▄ █▄█ ▄█ ▄ ▄ ▄                                                      
+                                                                                      
+▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀                                                
+▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀ ▀▀                                                ⠀
+██ ▄▄  ▄▄  ▄▄▄▄ ▄▄▄▄▄▄ ▄▄▄  ▄▄    ▄▄   ⠀⠀⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀ 
+██ ███▄██ ███▄▄   ██  ██▀██ ██    ██   ⠀⠀⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀   
+██ ██ ▀██ ▄▄██▀   ██  ██▀██ ██▄▄▄ ██▄▄▄ ⠀     ⠀     ⠀     ⠀     ⠀     ⠀     ⠀     
+▄▄                                                               ▄▄                 
+█  ████▄  ▄▄▄▄▄  ▄▄▄  ▄▄▄▄  ▄▄▄▄▄ ▄▄  ▄▄▄▄ ▄▄ ▄▄   ▄█████ ██  ██  █  ▄▄▄▄▄ ▄▄    ▄▄    
+█  ██  ██ ██▄▄  ██▀██ ██▀██ ██▄▄  ██ ███▄▄ ██▄██   ▀▀▀▄▄▄ ██████  █  ██▄▄  ██    ██    ⠀⠀
+█  ████▀  ██▄▄▄ ██▀██ ████▀ ██    ██ ▄▄██▀ ██ ██ ▄ █████▀ ██  ██  █  ██▄▄▄ ██▄▄▄ ██▄▄▄⠀⠀⠀⠀⠀⠀
+▀▀                                                               ▀▀                   
 ```
 
 ```
@@ -42,30 +42,29 @@ curl -fsSL 'https://raw.githubusercontent.com/Patch-Stitches/deadfish/main/deadf
 ## Function Details
 
 <div align="center">
-<h4><sub><code><s>/Klone/</s></code></sub></h4>
 <pre>
 █▄▀ █   █▀█ █▄ █ █▀▀
 █ █ █▄▄ █▄█ █ ▀█ ██▄
 </pre>
+<h4><sub><code><s>/Klone/</s></code></sub></h4>
 </div>
 
 This function creates a "temp" folder inside "\~/Downloads" and clones a github repo into it.
 The function has custom error codes for when it cannot find a repo or when the repo already exists in "\~/Downloads/temp".
 It also cd's into the cloned repo's folder when it is finished.
-> [!TIP]
-At this moment cloning repos from branches works when running `klone -b <branch-name> https://github.com/owner/repo` but wrongly prompts an error. Regardless of the error you can still do it if you need to. (I will try to fix this in the meantime)
+> [!NOTE]
+> Cloning from repos from branches now fully works and the final report display the repo owner and the specific branch that was cloned
 
 \[Functions that need to be added]
 - Custom error for when there is no internet
-- Fix the error when cloning from a Repo Branch
 
 ---
 <div align="center">
-<h4><sub><code><s>/Kompakt/</s></code></sub></h4>
 <pre>
 █▄▀ █▀█ █▀▄▀█ █▀█ ▄▀█ █▄▀ ▀█▀
 █ █ █▄█ █ ▀ █ █▀▀ █▀█ █ █  █ 
 </pre>
+<h4><sub><code><s>/Kompakt/</s></code></sub></h4>
 </div>
 
 This function creates folders for different file types and moves the files within the directory to their respective folders.
